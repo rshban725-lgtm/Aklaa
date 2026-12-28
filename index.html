@@ -1,21 +1,180 @@
-// --- البيتزا الشرقي والفطير ---
-{ cat: 'pizza', name: 'بيتزا شرقي فراخ', price: 90, desc: 'S: 90 | M: 130 | L: 155 • فطير (S: 80 | M: 120 | L: 145)' },
-{ cat: 'pizza', name: 'بيتزا شرقي تشيكن هالبينو', price: 95, desc: 'قطع فراخ وفلفل هالبينو • S: 95 | M: 135 | L: 160' },
-{ cat: 'pizza', name: 'بيتزا شرقي تشيكن باربكيو', price: 105, desc: 'قطع فراخ ومشروم وباربكيو • S: 105 | M: 145 | L: 170' },
-{ cat: 'pizza', name: 'بيتزا شرقي تشيكن رانش', price: 105, desc: 'قطع فراخ وصوص رانش • S: 105 | M: 140 | L: 165' },
-{ cat: 'pizza', name: 'بيتزا شرقي سوبر كرانشي', price: 105, desc: 'زنجر، تركي مدخن، شيدر • S: 105 | M: 145 | L: 170' },
-{ cat: 'pizza', name: 'بيتزا شرقي سجق بلدي', price: 90, desc: 'S: 90 | M: 125 | L: 150 • فطير (S: 80 | M: 115 | L: 140)' },
-{ cat: 'pizza', name: 'بيتزا شرقي بسطرمة وكيري', price: 95, desc: 'S: 95 | M: 135 | L: 165' },
-{ cat: 'pizza', name: 'بيتزا شرقي سي فوود', price: 175, desc: 'M: 175 | L: 200 • فطير (M: 165 | L: 190)' },
-{ cat: 'pizza', name: 'بيتزا شرقي ميكس أكلة', price: 150, desc: 'زنجر، ببروني، تركي، كيري، شيدر • M: 150 | L: 175' },
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم أكلة | منيو ودليفري</title>
+  <style>
+    :root {
+      --bg: #14110f;
+      --card: #1f1a17;
+      --accent: #e66a1c;
+      --accent-soft: #ff9c42;
+      --text: #f7f3ef;
+      --muted: #b9afa6;
+      --border: #332a24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #2a170c, #14110f);
+      border-bottom: 2px solid var(--accent);
+      padding: 28px 18px;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; color: var(--accent-soft); }
+    header p { color: var(--muted); margin-top: 6px; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      background: #191512; padding: 12px; position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+    nav button, nav a {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; font-size: 0.9rem;
+    }
+    nav button.active, nav button:hover, nav a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    main { max-width: 1050px; margin: auto; padding: 24px 16px 60px; }
+    h2 { font-size: 1.4rem; margin: 26px 0 14px; color: var(--accent-soft); border-right: 4px solid var(--accent); padding-right: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 10px; font-weight: bold; }
+    .price { color: var(--accent-soft); white-space: nowrap; }
+    .desc { color: var(--muted); font-size: 0.88rem; }
+    .add-btn {
+      background: transparent; color: var(--accent-soft); border: 1px solid var(--accent);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: bold;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; }
+    .delivery-box, .form-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 14px;
+    }
+    .phones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .phone-btn {
+      background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: bold;
+    }
+    .cart-list { list-style: none; margin: 10px 0; }
+    .cart-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+    form { display: grid; gap: 12px; }
+    input, textarea, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #120f0d; color: var(--text);
+    }
+    .submit-btn {
+      background: var(--accent); color: #fff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: bold; cursor: pointer;
+    }
+    .msg { color: #7ee787; font-size: 0.95rem; min-height: 22px; }
+    footer { text-align: center; color: var(--muted); padding: 24px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مطعم أكلة</h1>
+    <p>الشارع الجديد أمام حي شرق شبرا الخيمة • فيسبوك: /aklaheg</p>
+  </header>
 
-// --- البيتزا الإيطالي ---
-{ cat: 'pizza', name: 'بيتزا إيطالي فراخ / شيش / زنجر / كرسبي', price: 85, desc: 'S: 85 | M: 115 | L: 150' },
-{ cat: 'pizza', name: 'بيتزا إيطالي تشيكن رانش', price: 95, desc: 'S: 95 | M: 125 | L: 165' },
-{ cat: 'pizza', name: 'بيتزا إيطالي ببروني هالبينو', price: 85, desc: 'شرائح ببروني وفلفل هالبينو • S: 85 | M: 115 | L: 145' },
-{ cat: 'pizza', name: 'بيتزا إيطالي سي رانش', price: 165, desc: 'كالماري، رانش، كابوريا، جمبري • M: 165 | L: 200' },
-{ cat: 'pizza', name: 'بيتزا إيطالي مارجريتا', price: 65, desc: 'S: 65 | M: 85 | L: 115' },
-{ cat: 'pizza', name: 'بيتزا إيطالي أكلة تشيز لافر', price: 95, desc: 'موتزاريلا، شيدر، فلمنك، رومي، كيري • S: 95 | M: 125 | L: 155' },
-{ cat: 'pizza', name: 'بيتزا أكلة (الخاصة)', price: 185, desc: 'ربع لحوم، ربع تشيز، ربع فراخ، ربع خضروات + صوابع موتزاريلا' },
-{ cat: 'pizza', name: 'سينا بارتس', price: 70, desc: 'إضافة جانبية مميزة' },
-{ cat: 'pizza', name: 'إضافات أطراف البيتزا', price: 25, desc: 'ستافت كراست (25/30/35) • هوت دوج (25/30/35) • تشيز بايتس (30/35/40)' }
+  <nav>
+    <button class="active" onclick="filterMenu('all', this)">الكل</button>
+    <button onclick="filterMenu('burger', this)">البرجر</button>
+    <button onclick="filterMenu('shawarma', this)">الفتات والشاورما</button>
+    <button onclick="filterMenu('pizza', this)">البيتزا والشرقي</button>
+    <button onclick="filterMenu('meals', this)">الوجبات والمكرونات</button>
+    <button onclick="filterMenu('sandwiches', this)">الساندوتشات والكريب</button>
+    <a href="#delivery">الدليفري</a>
+    <a href="#complaints">الشكاوى والتواصل</a>
+  </nav>
+
+  <main>
+    <h2>المنيو</h2>
+    <div id="menu-grid" class="grid"></div>
+
+    <section id="delivery" class="delivery-box">
+      <h2>طلب دليفري</h2>
+      <p class="desc">اختر رقم للتوصيل المباشر أو راجع سلة طلباتك السريعة:</p>
+      <div class="phones">
+        <a class="phone-btn" href="tel:01060096197">اتصال: 01060096197</a>
+        <a class="phone-btn" href="tel:01145171774">اتصال: 01145171774</a>
+        <a class="phone-btn" href="tel:01288464865">اتصال: 01288464865</a>
+      </div>
+      <ul id="cart-items" class="cart-list"></ul>
+      <p><strong>الإجمالي التقديري: <span id="cart-total">0</span> ج.م</strong></p>
+    </section>
+
+    <section id="complaints" class="form-box">
+      <h2>التواصل وتقديم الشكاوى</h2>
+      <form onsubmit="handleForm(event, 'complaint-msg', 'تم تسجيل رسالتك/شكواك بنجاح، هنراجعها في أقرب وقت.')">
+        <input type="text" placeholder="الاسم" required />
+        <input type="tel" placeholder="رقم الموبايل" required />
+        <select required>
+          <option value="">نوع الرسالة</option>
+          <option>تقديم شكوى على طلب</option>
+          <option>استفسار / تواصل</option>
+          <option>اقتراح لتحسين الخدمة</option>
+        </select>
+        <textarea rows="4" placeholder="اكتب تفاصيل الشكوى أو الرسالة..." required></textarea>
+        <button class="submit-btn" type="submit">إرسال</button>
+        <div id="complaint-msg" class="msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>مطعم أكلة • الشارع الجديد أمام حي شرق شبرا الخيمة</footer>
+
+  <script>
+    const items = [
+      { cat: 'burger', name: 'أوريجنال بيج تشيكن', price: 65, desc: 'برجر دجاج 200 جم محشي جبنة' },
+      { cat: 'burger', name: 'دوبل بيج تشيكن 2 دور', price: 100, desc: 'قطعتين برجر دجاج + تركي مدخن' },
+      { cat: 'shawarma', name: 'فتة تشيكن زنجر حار (M)', price: 90, desc: 'تقدم مع البطاطس والكولوسلو والمخلل' },
+      { cat: 'shawarma', name: 'شاورما فراخ سوري وسط', price: 60, desc: 'ركن الشاورما السوري' },
+      { cat: 'pizza', name: 'تورتة بيتزا تشيكن', price: 190, desc: '2 طبقة بيتزا إيطالي محشوة' },
+      { cat: 'pizza', name: 'بيتزا برجر', price: 155, desc: 'طبقتين بيتزا إيطالي + كرسبي وشيدر' },
+      { cat: 'meals', name: 'وجبة 1/4 كيلو كفتة', price: 115, desc: 'أرز بسمتي + ثومية + مخلل + بطاطس' },
+      { cat: 'meals', name: 'نجرسكو فراخ', price: 97, desc: 'فراخ + بشاميل + موتزاريلا' },
+      { cat: 'sandwiches', name: 'كريب سوبر كرانشي', price: 105, desc: 'زنجر حار + تركي مدخن + شيدر' }
+    ];
+
+    const cart = [];
+    const grid = document.getElementById('menu-grid');
+
+    function renderMenu(cat = 'all') {
+      const list = cat === 'all' ? items : items.filter(i => i.cat === cat);
+      grid.innerHTML = list.map((item, idx) => `
+        <div class="card">
+          <div>
+            <div class="card-top"><span>${item.name}</span><span class="price">${item.price} ج.م</span></div>
+            <p class="desc">${item.desc}</p>
+          </div>
+          <button class="add-btn" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})">+ أضف للدليفري</button>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(cat);
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      const ul = document.getElementById('cart-items');
+      ul.innerHTML = cart.map(c => `<li><span>${c.name}</span><span>${c.price} ج.م</span></li>`).join('');
+      const total = cart.reduce((sum, c) => sum + c.price, 0);
+      document.getElementById('cart-total').textContent = total;
+    }
+
+    function handleForm(e, targetId, text) {
+      e.preventDefault();
+      document.getElementById(targetId).textContent = text;
+      e.target.reset();
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
