@@ -1,334 +1,537 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مطعم أكلة</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم أكلة — المنيو الكامل</title>
   <style>
     :root {
       --brown: #4a2511;
-      --brown-dark: #2c1408;
+      --brown-dark: #261107;
       --orange: #e85d04;
-      --orange-light: #f48c06;
       --cream: #fff8f2;
+      --border: #ead9cc;
       --text: #221610;
+      --muted: #6b5b52;
     }
-    * { box-sizing: border-box; font-family: sans-serif; }
+    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; }
     body { margin: 0; background: var(--cream); color: var(--text); }
-    header {
-      background: linear-gradient(135deg, var(--brown), var(--brown-dark));
-      color: #fff; padding: 28px 18px; text-align: center;
+
+    .hero {
+      position: relative;
+      min-height: 280px;
+      background: linear-gradient(rgba(25,11,4,0.62), rgba(25,11,4,0.78)), url("./1000198067.jpg") center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 18px;
       border-bottom: 5px solid var(--orange);
     }
-    header h1 { margin: 0; font-size: 26px; }
-    header p { margin: 8px 0 0; font-size: 14px; opacity: 0.9; }
-    
-    .container { max-width: 430px; margin: 0 auto; padding: 0 16px; }
-    
-    .search-wrap { margin: 18px 0; }
+    .hero-inner { max-width: 680px; }
+    .hero h1 { margin: 0; font-size: 36px; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+    .hero p { margin: 10px 0 0; font-size: 15px; opacity: 0.95; }
+
+    .container { max-width: 1020px; margin: 0 auto; padding: 18px 14px 40px; }
     #search {
-      width: 100%; padding: 12px 16px; border: 2px solid #ccc;
-      border-radius: 30px; outline: none; transition: 0.3s;
+      width: 100%; padding: 12px 18px; border: 2px solid var(--border);
+      border-radius: 999px; background: #fff; font-size: 15px; outline: none; margin-bottom: 12px;
     }
-    #search:focus { border-color: var(--orange); box-shadow: 0 0 8px rgba(232, 93, 4, 0.2); }
-    
-    .tabs {
-      display: flex; gap: 8px; justify-content: center;
-      margin-bottom: 16px; overflow-x: auto;
-    }
+    #search:focus { border-color: var(--orange); }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; }
     .tab-btn {
-      flex: 1; padding: 10px 14px; border: none; border-radius: 8px;
-      background: #ddd; color: var(--text); font-weight: bold; cursor: pointer;
-      white-space: nowrap;
+      border: 1px solid var(--border); background: #fff; color: var(--brown-dark);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
-    .tab-btn.active { background: var(--orange); color: #fff; }
-    
-    .menu { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
+    .tab-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-bottom: 28px; }
     .card {
-      background: #fff; border-radius: 12px; overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex;
-      flex-direction: column;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(40,18,7,0.06);
     }
-    .card-img { width: 100%; height: 160px; object-fit: cover; background: #eee; }
-    .card-body { padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
-    .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--brown-dark); }
-    .card p { margin: 0 0 8px; font-size: 13px; color: #555; line-height: 1.4; }
-    .card .price { font-weight: bold; color: var(--orange); font-size: 16px; }
-    .card button {
-      background: var(--orange); color: #fff; border: none;
-      padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: bold;
-      cursor: pointer;
+    .card-img { width: 100%; height: 150px; object-fit: cover; background: #f3e6dc; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; background: #fde8d7; color: var(--brown); padding: 3px 9px; border-radius: 999px; }
+    .card h3 { margin: 0; font-size: 17px; color: var(--brown-dark); }
+    .card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .var-btn {
+      border: 1px solid var(--brown); background: #fff; color: var(--brown-dark);
+      border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    .var-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-    .admin-section {
-      background: #fff; padding: 20px; border-radius: 12px;
-      margin-bottom: 40px; border: 1px dashed var(--orange);
+    .cart-panel {
+      background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--orange);
+      border-radius: 16px; padding: 18px; margin-bottom: 24px;
     }
-    .admin-section h2 { margin-top: 0; color: var(--brown-dark); font-size: 20px; text-align: center; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: bold; }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; outline: none;
-    }
-    .btn-add {
-      background: var(--brown); color: #fff; border: none; padding: 12px; width: 100%;
-      border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px;
-    }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e6d6c9; font-size: 14px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--cream); font-weight: 700; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .form-grid input { width: 100%; padding: 10px 12px; border: 1px solid #d5c3b5; border-radius: 10px; }
+    .btn-order { width: 100%; margin-top: 12px; border: none; border-radius: 10px; padding: 13px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
 
-    .cart-section {
-      margin-bottom: 40px; padding: 20px;
-      background: #fff; border-radius: 12px; border-top: 4px solid var(--orange);
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    .toast-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .toast-backdrop.show { display: flex; }
+    .toast-card { background: #fff; border-top: 5px solid var(--orange); border-radius: 14px; max-width: 360px; width: 100%; padding: 20px; text-align: center; }
+
+    footer {
+      background: var(--brown-dark); color: #fff; padding: 22px 16px; text-align: center;
+      border-top: 4px solid var(--orange); font-size: 14px;
     }
-    .cart-section h2 { margin-top: 0; color: var(--brown-dark); text-align: center; }
-    .cart-list { margin: 16px 0; max-height: 250px; overflow-y: auto; }
-    .cart-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
-    .total-area { font-size: 18px; font-weight: bold; color: var(--brown-dark); text-align: center; margin-bottom: 16px; }
-    
-    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-    .btn-order { background: var(--orange); color: #fff; border: none; padding: 14px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
-    .footer { text-align: center; padding: 20px; font-size: 12px; color: #777; }
+    footer a { color: #ffbe73; text-decoration: none; font-weight: 700; }
+    .phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
+    .phones a { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px; color: #fff; }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>مطعم أكلة</h1>
-    <p>اطلب أكلك المفضل يوصلك سخن</p>
-  </header>
-
-  <div class="container">
-    
-    <div class="search-wrap">
-      <input type="text" id="search" placeholder="ابحث عن وجبتك المفضلة...">
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>مطعم أكلة</h1>
+      <p>الشارع الجديد أمام حي شرق شبرا الخيمة — طعم مختلف يوصلك سخن</p>
     </div>
+  </section>
 
+  <main class="container">
+    <input type="text" id="search" placeholder="ابحث عن أي صنف أو مكون..." />
     <div class="tabs" id="tabs"></div>
+    <div class="grid" id="menu"></div>
 
-    <div class="menu" id="menu"></div>
+    <section class="cart-panel">
+      <h2 style="margin:0 0 12px;">سلة الطلبات</h2>
+      <div id="cart-list"></div>
+      <div style="text-align:center;font-size:18px;font-weight:800;margin:12px 0;">الإجمالي: <span id="total">0</span> ج.م</div>
+      <div class="form-grid">
+        <input type="text" id="cust-name" placeholder="الاسم" />
+        <input type="tel" id="cust-phone" placeholder="رقم الموبايل" />
+        <input type="text" id="cust-address" placeholder="العنوان (الشارع / علامة مميزة)" />
+      </div>
+      <button class="btn-order" id="send-order">إرسال الطلب للمطعم</button>
+    </section>
+  </main>
 
-    <!-- قسم المدير لإضافة الأصناف -->
-    <div class="admin-section">
-      <h2>لوحة تحكم المدير (إضافة أصناف)</h2>
-      <div class="form-group">
-        <label>اسم الصنف</label>
-        <input type="text" id="admin-name" placeholder="مثال: بيتزا تشيكن رانش">
-      </div>
-      <div class="form-group">
-        <label>القسم</label>
-        <input type="text" id="admin-cat" placeholder="مثال: بيتزا">
-      </div>
-      <div class="form-group">
-        <label>السعر (ج.م)</label>
-        <input type="number" id="admin-price" placeholder="100">
-      </div>
-      <div class="form-group">
-        <label>صورة الصنف</label>
-        <input type="file" id="admin-img-file" accept="image/*">
-      </div>
-      <div class="form-group">
-        <label>الوصف</label>
-        <textarea id="admin-desc" placeholder="مكونات الوجبة..."></textarea>
-      </div>
-      <button class="btn-add" id="btn-add-item">إضافة الصنف للمنيو +</button>
-    </div>
-
-    <!-- سلة الطلبات -->
-    <div class="cart-section" id="cart-section">
-      <h2>طلباتك</h2>
-      <div class="cart-list" id="cart-list"></div>
-      <div class="total-area">الإجمالي: <span id="total">0</span> ج.م</div>
-      
-      <div class="form-group">
-        <label>اسم حضرتك</label>
-        <input type="text" id="cust-name" placeholder="محمد أحمد">
-      </div>
-      <div class="form-group">
-        <label>رقم الموبايل</label>
-        <input type="tel" id="cust-phone" placeholder="010xxxxxxxxx">
-      </div>
-      <div class="form-group">
-        <label>عنوان التوصيل</label>
-        <input type="text" id="cust-address" placeholder="اسم الشارع - العلامة المميزة">
-      </div>
-
-      <div class="actions">
-        <button class="btn-order" id="send-order">إرسال الطلب للمطعم 🚀</button>
-      </div>
+  <div class="toast-backdrop" id="toast">
+    <div class="toast-card">
+      <h3 id="toast-title" style="margin:0 0 8px;">تم</h3>
+      <p id="toast-msg" style="margin:0 0 14px;color:#555;"></p>
+      <button class="btn-order" id="toast-close" style="margin-top:0;">تمام</button>
     </div>
   </div>
 
-  <div class="footer">
-    جميع الحقوق محفوظة &copy; مطعم أكلة
-  </div>
+  <footer>
+    <div><strong>أرقامنا للتوصيل:</strong></div>
+    <div class="phones">
+      <a href="tel:01060096197">010 600 961 97</a>
+      <a href="tel:01145171774">011 45 17 177 4</a>
+      <a href="tel:01288464865">012 88 46 48 65</a>
+    </div>
+    <div>تابعنا على فيسبوك: <a href="https://www.facebook.com/aklaheg" target="_blank" rel="noopener">facebook.com/aklaheg</a></div>
+    <div style="margin-top:6px;opacity:0.85;">الشارع الجديد أمام حي شرق شبرا الخيمة</div>
+  </footer>
 
   <script>
-    const menuData = [
-      { id: 1, name: "كريب كرسبي", cat: "كريب", price: 65, desc: "قطعتين دجاج كرسبي مع جبنة موتزاريللا وصوص أكلة السري", img: "" },
-      { id: 2, name: "كريب شاورما فراخ", cat: "كريب", price: 60, desc: "شاورما دجاج متبلة بخلطة المطعم مع فلفل وزيتون", img: "" },
-      { id: 3, name: "كريب ميكس جبن", cat: "كريب", price: 50, desc: "تشكيلة أجبان سايحة (موتزاريللا، شيدر، رومي)", img: "" },
-      { id: 4, name: "بيتزا مارجريتا", cat: "بيتزا", price: 80, desc: "عجينة إيطالية طرية مع صلصة الطماطم وجبنة الموتزاريللا", img: "" },
-      { id: 5, name: "بيتزا سوبريم", cat: "بيتزا", price: 110, desc: "ميكس لحوم مع خضار وزيتون وجبنة موزتاريللا سايحة", img: "" },
-      { id: 6, name: "بيتزا تشيكن باربيكيو", cat: "بيتزا", price: 100, desc: "قطع دجاج مشوي مع صوص الباربيكيو والبصل", img: "" },
-      { id: 7, name: "برجر كلاسيك", cat: "برجر", price: 55, desc: "قطعة لحم صافي مشوية مع خس وطماطم وخيار مخلل", img: "" },
-      { id: 8, name: "تشيز برجر دبل", cat: "برجر", price: 75, desc: "قطعتين لحم مع طبقات الجبن الذائب", img: "" },
-      { id: 9, name: "بطاطس بالجبنة", cat: "إضافات", price: 30, desc: "بطاطس مقلية مقرمشة مغطاة بصوص الشيدر الساخن", img: "" },
-      { id: 10, name: "حواوشي بلدي", cat: "مشويات", price: 45, desc: "رغيف بلدي محشو باللحم المفروم المتبل", img: "" }
+    const STORAGE_KEY = "akla_menu_v2";
+    const FULL_MENU = [
+      // الكريب
+      { cat: "الكريب", name: "كريب شاورما فراخ", desc: "", prices: { "سعر": 87 } },
+      { cat: "الكريب", name: "كريب تشيكن بانية", desc: "", prices: { "سعر": 82 } },
+      { cat: "الكريب", name: "تشيكن بانية كريسبي أطايب", desc: "", prices: { "سعر": 75 } },
+      { cat: "الكريب", name: "كريب فاهيتا فراخ", desc: "", prices: { "سعر": 82 } },
+      { cat: "الكريب", name: "كريب شيش طاووق", desc: "", prices: { "سعر": 82 } },
+      { cat: "الكريب", name: "كريب تشيكن كرسبي", desc: "", prices: { "سعر": 87 } },
+      { cat: "الكريب", name: "كريب تشيكن زنجر حار", desc: "", prices: { "سعر": 92 } },
+      { cat: "الكريب", name: "كريب استربس أطايب", desc: "", prices: { "سعر": 87 } },
+      { cat: "الكريب", name: "كريب سوبر كرانشي", desc: "زنجر حار - تركي مدخن - موتزاريلا - صوص شيدر", prices: { "سعر": 105 } },
+      { cat: "الكريب", name: "كريب تشيكن مادنيس", desc: "زنجر حار - تركي مدخن - صوابع موتزاريلا - صوص شيدر", prices: { "سعر": 125 } },
+      { cat: "الكريب", name: "كريب برجر لحم جامبو", desc: "", prices: { "سعر": 80 } },
+      { cat: "الكريب", name: "كريب كفتة مشوي", desc: "", prices: { "سعر": 85 } },
+      { cat: "الكريب", name: "كريب سوسيس", desc: "", prices: { "سعر": 75 } },
+      { cat: "الكريب", name: "كريب سجق بلدي", desc: "", prices: { "سعر": 85 } },
+      { cat: "الكريب", name: "كريسبي كريب جمبري", desc: "", prices: { "سعر": 112 } },
+      { cat: "الكريب", name: "كريب سي فوود", desc: "جبنة موتزاريلا - جمبري - كلماري - كابوريا", prices: { "سعر": 122 } },
+      { cat: "الكريب", name: "ميكس جبنة", desc: "موتزاريلا - شيدر - فلمنك - رومي - كيري - صوص شيدر", prices: { "سعر": 72 } },
+      { cat: "الكريب", name: "ميكس لحوم", desc: "سجق بلدي - برجر لحم - سوسيس", prices: { "سعر": 97 } },
+      { cat: "الكريب", name: "ميكس فراخ", desc: "زنجر حار - فاهيتا - كريسبي - موتزاريلا", prices: { "سعر": 97 } },
+      { cat: "الكريب", name: "ميكس نوعين فراخ أو لحوم", desc: "من اختيارك", prices: { "سعر": 105 } },
+      { cat: "الكريب", name: "ميكس 3 أنواع فراخ أو لحوم", desc: "من اختيارك", prices: { "سعر": 120 } },
+      { cat: "الكريب", name: "كريب بطاطس", desc: "", prices: { "سعر": 57 } },
+      { cat: "الكريب", name: "بطاطس صوص شيدر", desc: "", prices: { "سعر": 72 } },
+      { cat: "الكريب", name: "بطاطس كيري وشيدر", desc: "", prices: { "سعر": 82 } },
+      { cat: "الكريب", name: "كريب نوتيلا", desc: "", prices: { "سعر": 50 } },
+      { cat: "الكريب", name: "كريب نوتيلا وموز", desc: "", prices: { "سعر": 55 } },
+      { cat: "إضافات الكريب", name: "إضافة كريب جبنة موتزاريلا", desc: "", prices: { "سعر": 15 } },
+      { cat: "إضافات الكريب", name: "إضافة كريب صوص شيدر", desc: "", prices: { "سعر": 15 } },
+      { cat: "إضافات الكريب", name: "إضافة كريب بطاطس", desc: "", prices: { "سعر": 10 } },
+      { cat: "إضافات الكريب", name: "إضافة كريب صوص باربكيو", desc: "", prices: { "سعر": 10 } },
+      { cat: "إضافات الكريب", name: "إضافة كريب صوص رانش", desc: "", prices: { "سعر": 10 } },
+
+      // البرجر
+      { cat: "البرجر", name: "أوريجنال بيج تشيكن", desc: "قطعة برجر دجاج 200 جرام محشية جبنة - خس - خيار مخلل", prices: { "سعر": 65 } },
+      { cat: "البرجر", name: "ستيكس بيج تشيكن", desc: "قطعة برجر دجاج 200 جرام محشية جبنة - قطعة موزاريلا استيكس - صوص شيدر - خس - خيار مخلل", prices: { "سعر": 75 } },
+      { cat: "البرجر", name: "دوبل بيج تشيكن (2 دور)", desc: "2 قطعة برجر دجاج 200 جرام محشية جبنة - شرائح تركي مدخن وشرائح الجبنة شيدر - خس - خيار مخلل", prices: { "سعر": 100 } },
+      { cat: "البرجر", name: "تشيكن كرسبي", desc: "شرائح الدجاج الكرسبي مع شرائح الجبنة الشيدر وصوص الثاوزند أيلاند", prices: { "سعر": 60 } },
+      { cat: "البرجر", name: "تشيكن زنجر", desc: "قطع الزنجر الحارة مع شرائح التركي المدخن وصوص السيزر الحار وشيلي صوص", prices: { "سعر": 60 } },
+      { cat: "البرجر", name: "تشيكن فاير (2 دور)", desc: "2 قطعة دجاج مقرمش حار مع شرائح التركي المدخن والجبنة الشيدر وشيلي صوص والسيزر الحار", prices: { "سعر": 110 } },
+      { cat: "البرجر", name: "تشيكن رانش (2 دور)", desc: "2 قطعة دجاج الكرسبي مع شرائح التركي المدخن والجبنة الشيدر وصوص الرانش والثاوزند أيلاند", prices: { "سعر": 110 } },
+      { cat: "البرجر", name: "تشيكن مانديس (2 دور)", desc: "2 قطعة دجاج كرسبي مع صوابع الجبنة الموتزاريلا وشرائح التركي المدخن وصوص الشيدر وصوص والثاوزن أيلاند", prices: { "سعر": 115 } },
+      { cat: "البرجر", name: "برجر فراخ ساده", desc: "برجر دجاج جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند", prices: { "سعر": 43 } },
+      { cat: "البرجر", name: "برجر فراخ بالجبنة", desc: "برجر دجاج جامبو مع شرائح الجبنة الشيدر والثاوزن أيلاند", prices: { "سعر": 53 } },
+      { cat: "البرجر", name: "برجر فراخ دوبل (2 دور)", desc: "2 قطعة برجر دجاج جامبو مع 2 شريحة جبنة شيدر والثاوزن أيلاند", prices: { "سعر": 80 } },
+      { cat: "البرجر", name: "أوريجنال بيج برجر", desc: "قطعة برجر لحم 200 جرام - خس - خيار مخلل - صوص بيج تيستي - كاتشب - مايونيز", prices: { "سعر": 80 } },
+      { cat: "البرجر", name: "أونيون أند تشيز بيج برجر", desc: "قطعة برجر لحم 200 جرام - حلقات بصل - صوص الشيدر - شرائح الجبنة الشيدر - خس - خيار مخلل - صوص البيج تيستي", prices: { "سعر": 90 } },
+      { cat: "البرجر", name: "ستيكس بيج برجر", desc: "قطعة برجر لحم 200 جرام - 2 قطعة موزاريلا استيكس - خس - خيار مخلل - صوص شيدر - صوص بيج تيستي", prices: { "سعر": 95 } },
+      { cat: "البرجر", name: "أكلة بيج برجر", desc: "قطعة برجر لحم 200 جرام - حلقات بصل - صوص الشيدر - 2 قطعة موزاريلا استيكس - شرائح تركي مدخن - خيار مخلل - خس - صوص بيج تيستي", prices: { "سعر": 105 } },
+      { cat: "البرجر", name: "برجر لحم ساده", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند", prices: { "سعر": 48 } },
+      { cat: "البرجر", name: "برجر لحم بيض أو جبنة", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند والبيض أو الجبنة الشيدر", prices: { "سعر": 58 } },
+      { cat: "البرجر", name: "برجر لحم ميكس", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب والبيض والجبنة الشيدر وصوص الثاوزن أيلاند", prices: { "سعر": 68 } },
+      { cat: "البرجر", name: "برجر لحم دوبل (2 دور)", desc: "2 قطعة برجر لحم جامبو مع 2 شريحة جبنة شيدر وصوص الثاوزن أيلاند", prices: { "سعر": 90 } },
+
+      // الفتات والأطباق العربي والبطاطس والحواوشي البلدي
+      { cat: "الفتات", name: "فته تشيكن زنجر حار", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مقرمشة حارة مع الأرز البسمتي والخبز المحمص وصوص شيدر وصوص ريزو", prices: { "M": 90, "L": 105 } },
+      { cat: "الفتات", name: "فته تشيكن كرسبي", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مقرمشة مع الأرز البسمتي والخبز المحمص وصوص شيدر وصوص ريزو", prices: { "M": 90, "L": 105 } },
+      { cat: "الفتات", name: "فته شيش طاووق", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع شيش مشوي مع الأرز البسمتي وصوص باربكيو وخبز محمص", prices: { "M": 90, "L": 105 } },
+      { cat: "الفتات", name: "فته تشيكن فاهيتا بالمشروم والموزاريلا", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مشوية مع الأرز البسمتي والخبز المحمص ويضاف لهم شرائح المشروم بالجبنة الموزاريلا", prices: { "M": 105, "L": 120 } },
+      { cat: "الأطباق العربي", name: "زنجر حار", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 100 } },
+      { cat: "الأطباق العربي", name: "شيش طاووق", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 100 } },
+      { cat: "الأطباق العربي", name: "كرانشي", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 110 } },
+      { cat: "الأطباق العربي", name: "كفتة على الفحم", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 85 } },
+      { cat: "الأطباق العربي", name: "فاهيتا فراخ", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 95 } },
+      { cat: "البطاطس", name: "باكيت بطاطس", desc: "", prices: { "M": 30, "L": 35 } },
+      { cat: "البطاطس", name: "باكيت البطاطس صوص شيدر", desc: "", prices: { "L": 55 } },
+      { cat: "البطاطس", name: "طبق بطاطس بالموزاريلا", desc: "", prices: { "L": 55 } },
+      { cat: "البطاطس", name: "طبق بطاطس بالموزاريلا وصوص الشيدر", desc: "", prices: { "L": 65 } },
+      { cat: "الحواوشي البلدي", name: "حواوشي لحمة", desc: "", prices: { "سعر": 40 } },
+      { cat: "الحواوشي البلدي", name: "حواوشي سجق", desc: "", prices: { "سعر": 35 } },
+      { cat: "إضافات", name: "إضافة موتزاريلا", desc: "", prices: { "سعر": 15 } },
+
+      // تورتة بيتزا، بيتزا برجر، قنبلة أكلة، حواوشي وصاروخ إيطالي
+      { cat: "تورتة بيتزا", name: "تورتة بيتزا تشيكن", desc: "2 طبقة بيتزا إيطالي - الحشو الداخلي: جبنة موتزاريلا - قطع فراخ - تركي مدخن - كرسبي - زنجر - جبنة كيري - صوص شيدر. الخارجي: ميكس جبن", prices: { "سعر": 190 } },
+      { cat: "تورتة بيتزا", name: "تورتة بيتزا بيف", desc: "2 طبقة بيتزا إيطالي - الحشو الداخلي: جبنة موتزاريلا - لحم مفروم - قطع بيف - سوسيس - بيروني - جبنة كيري - صوص بيج تيستي. الخارجي: ميكس جبن", prices: { "سعر": 200 } },
+      { cat: "بيتزا برجر", name: "بيتزا برجر", desc: "طبقتين بيتزا إيطالي - شرائح فراخ كرسبي مقرمشة غرقانة صوص شيدر مع طبقتين بيتزا إيطالي واحدة جبنة موتزاريلا وخضار والثانية جبنة موتزاريلا وبيروني", prices: { "سعر": 155 } },
+      { cat: "قنبلة أكلة", name: "قنبلة أكلة اللحوم", desc: "2 قطعة برجر جامبو مشوي - سوسيس - بيروني - بيف توبيج - جبنة موتزاريلا - فلفل ألوان - صوص شيدر", prices: { "سعر": 123 } },
+      { cat: "قنبلة أكلة", name: "قنبلة أكلة الفراخ", desc: "2 قطع برجر فراخ - قطع زنجر - فراخ مشوية - شرائح تركي مدخن - موتزاريلا - فلفل ألوان - صوص شيدر", prices: { "سعر": 118 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي فراخ", desc: "", prices: { "سعر": 93 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي شيش", desc: "", prices: { "سعر": 93 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي زنجر حار / كرسبي", desc: "", prices: { "سعر": 93 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي سوبر كرانشي", desc: "", prices: { "سعر": 103 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي ميكس فراخ", desc: "", prices: { "سعر": 98 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي لحم مفروم", desc: "", prices: { "سعر": 93 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي سجق بلدي", desc: "", prices: { "سعر": 93 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي سوسيس", desc: "", prices: { "سعر": 88 } },
+      { cat: "حواوشي إيطالي", name: "حواوشي سوبر سوبريم", desc: "", prices: { "سعر": 103 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ فراخ", desc: "", prices: { "سعر": 103 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ شيش", desc: "", prices: { "سعر": 103 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ زنجر حار / كرسبي", desc: "", prices: { "سعر": 103 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ سوبر كرانشي", desc: "", prices: { "سعر": 113 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ ميكس فراخ", desc: "", prices: { "سعر": 108 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ لحم مفروم", desc: "", prices: { "سعر": 98 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ سجق بلدي", desc: "", prices: { "سعر": 98 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ سوسيس", desc: "", prices: { "سعر": 93 } },
+      { cat: "صاروخ إيطالي", name: "صاروخ سوبر سوبريم", desc: "", prices: { "سعر": 113 } },
+
+      // الشاورما السوري والفتات والأطباق العربي
+      { cat: "الشاورما السوري", name: "شاورما فراخ كايزر", desc: "", prices: { "سعر": 50 } },
+      { cat: "الشاورما السوري", name: "شاورما فراخ سوري وسط", desc: "", prices: { "سعر": 60 } },
+      { cat: "الشاورما السوري", name: "شاورما فراخ سوري كبير", desc: "", prices: { "سعر": 75 } },
+      { cat: "الشاورما السوري", name: "شاورما فراخ فرنساوي", desc: "", prices: { "سعر": 75 } },
+      { cat: "الشاورما السوري", name: "شاورما فراخ سوري وسط بالموتزاريلا", desc: "", prices: { "سعر": 75 } },
+      { cat: "الشاورما السوري", name: "شاورما فراخ سوري كبير بالموتزاريلا", desc: "", prices: { "سعر": 90 } },
+      { cat: "فتات الشاورما", name: "فتة شاورما فراخ سوري", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 90, "كبير": 105 } },
+      { cat: "فتات الشاورما", name: "فتة شاورما فراخ سوري بالموتزاريلا", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 105, "كبير": 120 } },
+      { cat: "فتات الشاورما", name: "فتة شاورما فراخ رانش", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 105, "كبير": 120 } },
+      { cat: "فتات الشاورما", name: "فتة شاورما فراخ رانش وموتزاريلا", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 120, "كبير": 135 } },
+      { cat: "فتات الشاورما", name: "فتة شاورما فراخ أكلة", desc: "نص شاورما فراخ + نص كرسبي", prices: { "كبير": 135 } },
+      { cat: "أطباق الشاورما العربي", name: "شاورما فراخ عربي مقطع", desc: "تقدم مع البطاطس المقلية والثومية والمخلل والكولسلو", prices: { "سعر": 100 } },
+
+      // المشروبات
+      { cat: "المشروبات", name: "مياه معدنية", desc: "", prices: { "سعر": 9 } },
+      { cat: "المشروبات", name: "بيبسي كانز", desc: "", prices: { "سعر": 16 } },
+      { cat: "المشروبات", name: "بيبسي لتر ونص", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "عصير أفوكاتو", desc: "", prices: { "كوب": 35, "لتر": 80 } },
+      { cat: "المشروبات", name: "عصير مانجو", desc: "", prices: { "كوب": 30, "لتر": 60 } },
+      { cat: "المشروبات", name: "عصير بطيخ", desc: "", prices: { "كوب": 25, "لتر": 50 } },
+      { cat: "المشروبات", name: "عصير فراولة", desc: "", prices: { "كوب": 20, "لتر": 45 } },
+      { cat: "المشروبات", name: "موز باللبن", desc: "", prices: { "كوب": 20, "لتر": 50 } },
+      { cat: "المشروبات", name: "جوافة باللبن", desc: "", prices: { "كوب": 20, "لتر": 50 } },
+      { cat: "المشروبات", name: "عصير برتقال", desc: "", prices: { "كوب": 20, "لتر": 45 } },
+      { cat: "المشروبات", name: "عصير كانتلوب", desc: "", prices: { "كوب": 20, "لتر": 45 } },
+      { cat: "المشروبات", name: "عصير خوخ", desc: "", prices: { "كوب": 20, "لتر": 50 } },
+      { cat: "المشروبات", name: "بلح باللبن", desc: "", prices: { "كوب": 20, "لتر": 50 } },
+      { cat: "المشروبات", name: "ليمون بالنعناع", desc: "", prices: { "كوب": 15, "لتر": 30 } },
+      { cat: "المشروبات", name: "ميلك شيك أوريو", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك شوكليت", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك فانيليا", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك كراميل", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك توت", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك مانجو", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "ميلك شيك فراولة", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "فرابية كراميل", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "فرابية شوكليت", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "فرابية فانيليا", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "صن شاين سكوتش منت", desc: "صوص نعناع - ليمون - سفن أب", prices: { "سعر": 25 } },
+      { cat: "المشروبات", name: "صن شاين رمان", desc: "صوص رمان - ليمون - سفن أب", prices: { "سعر": 25 } },
+      { cat: "المشروبات", name: "صن شاين توت", desc: "صوص توت - ليمون - سفن أب", prices: { "سعر": 25 } },
+      { cat: "المشروبات", name: "فروت سلاط ساده", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "فروت سلاط بالآيس كريم", desc: "", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "قنبلة فواكه", desc: "فروت سلاط - بسبوسة وكنافة - قشطة - آيس كريم", prices: { "سعر": 40 } },
+      { cat: "المشروبات", name: "عصير فلوريدا", desc: "مانجو - فراولة - موز", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "فيتامين سي", desc: "ليمون - برتقال - جوافة - عسل", prices: { "سعر": 35 } },
+      { cat: "المشروبات", name: "آيس كريم 1 بولة", desc: "", prices: { "سعر": 10 } },
+      { cat: "المشروبات", name: "آيس كريم 2 بولة", desc: "", prices: { "سعر": 15 } },
+      { cat: "المشروبات", name: "زبادي مانجو", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "زبادي فراولة", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "زبادي عسل", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "زبادي فواكة", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "زبادي موز", desc: "", prices: { "سعر": 30 } },
+      { cat: "المشروبات", name: "زبادي خوخ", desc: "", prices: { "سعر": 30 } },
+
+      // الفطير الحلو والمشلتت والصاروخ الشرقي
+      { cat: "الفطير الحلو", name: "فطيرة ساده بالسكر", desc: "", prices: { "M": 35, "L": 55 } },
+      { cat: "الفطير الحلو", name: "فطيرة بالسكر واللبن", desc: "", prices: { "M": 45, "L": 65 } },
+      { cat: "الفطير الحلو", name: "فطيرة بغاشة", desc: "", prices: { "M": 50, "L": 65 } },
+      { cat: "الفطير الحلو", name: "كاستر", desc: "", prices: { "M": 50, "L": 65 } },
+      { cat: "الفطير الحلو", name: "قشطة وعسل", desc: "", prices: { "M": 65, "L": 85 } },
+      { cat: "الفطير الحلو", name: "شيكولاتة", desc: "", prices: { "M": 65, "L": 85, "XL": 100 } },
+      { cat: "الفطير الحلو", name: "شيكولاتة وموز ومكسرات", desc: "", prices: { "M": 85, "L": 100, "XL": 120 } },
+      { cat: "الفطير الحلو", name: "بسبوسة وكنافة", desc: "", prices: { "M": 75, "L": 90 } },
+      { cat: "الفطير الحلو", name: "بسبوسة وكنافة وقشطة", desc: "", prices: { "M": 85, "L": 100 } },
+      { cat: "الفطير الحلو", name: "فطيرة لوتس", desc: "", prices: { "L": 125 } },
+      { cat: "الفطير الحلو", name: "فور سيزون", desc: "ربع شيكولاتة بيضاء - ربع شيكولاتة - ربع مكسرات - ربع فواكة", prices: { "L": 150 } },
+      { cat: "الفطير المشلتت", name: "فطير مشلتت", desc: "", prices: { "M": 90, "L": 110 } },
+      { cat: "الفطير المشلتت", name: "فطير مشلتت مخصوص", desc: "جبنة قديمة / قشطة / عسل / بطاطس مخللة", prices: { "M": 105, "L": 140 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ بطاطس", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 60 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ فراخ", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 110 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ زنجر حار", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 110 } },
+      { cat: "الصاروخ الشرقي", name: "ميكس فراخ", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 130 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ سجق اسكندراني", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 90 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ سجق بلدي", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 105 } },
+      { cat: "الصاروخ الشرقي", name: "صاروخ ميكس لحوم", desc: "بالجبنة الموتزاريلا والرومي وتقدم مع المخلل والبطاطس", prices: { "سعر": 130 } },
+
+      // الوجبات والمكرونات
+      { cat: "الوجبات", name: "وجبة 1/4 كيلو كفتة", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 115 } },
+      { cat: "الوجبات", name: "وجبة 1/2 كيلو كفتة", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 200 } },
+      { cat: "الوجبات", name: "وجبة 1/4 كيلو شيش طاووق مشوي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 110 } },
+      { cat: "الوجبات", name: "وجبة 1/2 كيلو شيش طاووق مشوي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 195 } },
+      { cat: "الوجبات", name: "وجبة 1/4 كيلو صدور مخلية مشوي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 110 } },
+      { cat: "الوجبات", name: "وجبة 1/2 كيلو صدور مخلية مشوي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 195 } },
+      { cat: "الوجبات", name: "وجبة 1/8 كفتة (1/4 شيش أو 1/4 صدور مشوي)", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 180 } },
+      { cat: "الوجبات", name: "وجبة زنجر حار", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 110 } },
+      { cat: "الوجبات", name: "وجبة كرسبي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 105 } },
+      { cat: "الوجبات", name: "وجبة بانية", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 100 } },
+      { cat: "الوجبات", name: "وجبة ميكس أكلة", desc: "2 قطعة كرسبي - 1/8 ك شيش مشوي - 1/8 ك صدور مشوي", prices: { "سعر": 160 } },
+      { cat: "الوجبات", name: "وجبة جمبري كريسبي", desc: "تقدم مع أرز بسمتي وثومية ومخلل وبطاطس وخبز", prices: { "سعر": 120 } },
+      { cat: "المكرونات", name: "مكرونة الفريدو", desc: "فراخ - مشروم - صوص كريمة - موتزاريلا - جبنة رومي", prices: { "سعر": 105 } },
+      { cat: "المكرونات", name: "نجرسكو فراخ", desc: "فراخ - صوص كريمة - بشاميل - موتزاريلا", prices: { "سعر": 97 } },
+      { cat: "المكرونات", name: "نجرسكو زنجر حار / كرسبي", desc: "زنجر حار - صوص كريمة - بشاميل - موتزاريلا", prices: { "سعر": 97 } },
+      { cat: "المكرونات", name: "نجرسكو ميكس فراخ", desc: "فراخ - زنجر - كرسبي - صوص كريمة - موتزاريلا", prices: { "سعر": 107 } },
+      { cat: "المكرونات", name: "مكرونة فرن لحمة مفرومة", desc: "", prices: { "سعر": 97 } },
+      { cat: "المكرونات", name: "مكرونة سجق", desc: "", prices: { "سعر": 97 } },
+      { cat: "المكرونات", name: "مكرونة أكلة", desc: "سجق - لحم مفروم - بسطرمة - صوص كريمة - بشاميل - موتزاريلا", prices: { "سعر": 107 } },
+      { cat: "المكرونات", name: "نجرسكو سي فوود", desc: "جمبري - كابوريا - كلماري - صوص كريمة - موتزاريلا", prices: { "سعر": 120 } },
+      { cat: "المكرونات", name: "الفريدو سي فوود", desc: "", prices: { "سعر": 130 } },
+
+      // الساندوتشات السوري والغربي والمقبلات
+      { cat: "الساندوتشات السوري", name: "بطاطس سوري", desc: "", prices: { "M": 22, "L": 27 } },
+      { cat: "الساندوتشات السوري", name: "بطاطس سوري بالموزاريلا", desc: "", prices: { "M": 38, "L": 43 } },
+      { cat: "الساندوتشات السوري", name: "بطاطس سوري صوص شيدر", desc: "", prices: { "M": 38, "L": 43 } },
+      { cat: "الساندوتشات السوري", name: "تشيكن فاهيتا فراخ", desc: "", prices: { "L": 65 } },
+      { cat: "الساندوتشات السوري", name: "تشيكن زنجر حار", desc: "", prices: { "M": 60, "L": 75 } },
+      { cat: "الساندوتشات السوري", name: "تشيكن كرسبي", desc: "", prices: { "M": 55, "L": 70 } },
+      { cat: "الساندوتشات السوري", name: "سوبر كرانشي", desc: "تركي مدخن - صوص شيدر - شرائح شيدر", prices: { "M": 75, "L": 85 } },
+      { cat: "الساندوتشات السوري", name: "شيش طاووق مشوي", desc: "", prices: { "L": 75 } },
+      { cat: "الساندوتشات السوري", name: "كفتة مشوية", desc: "", prices: { "L": 60 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش جمبري كريسبي", desc: "عيش فرنساوي كبير", prices: { "سعر": 80 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش تشيكن كرسبي", desc: "عيش فرنساوي كبير", prices: { "سعر": 73 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش زنجر حار", desc: "عيش فرنساوي كبير", prices: { "سعر": 73 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش سوبر كرانشي", desc: "عيش فرنساوي كبير", prices: { "سعر": 83 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش صدور مشوي على الفحم", desc: "عيش فرنساوي كبير", prices: { "سعر": 73 } },
+      { cat: "الساندوتشات الغربي", name: "شيش طاووق مشوي على الفحم", desc: "عيش فرنساوي كبير", prices: { "سعر": 68 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش تشيكن فاهيتا", desc: "عيش فرنساوي كبير", prices: { "سعر": 68 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش تشيكن بانية", desc: "عيش فرنساوي كبير", prices: { "سعر": 68 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش سوسيس", desc: "عيش فرنساوي كبير", prices: { "سعر": 53 } },
+      { cat: "الساندوتشات الغربي", name: "ساندوتش كفتة مشوي على الفحم", desc: "عيش فرنساوي كبير", prices: { "سعر": 63 } },
+      { cat: "المقبلات", name: "ثومية", desc: "", prices: { "S": 15, "M": 20, "L": 30 } },
+      { cat: "المقبلات", name: "كولسلو", desc: "", prices: { "S": 20, "M": 30, "L": 35 } },
+      { cat: "المقبلات", name: "مخلل بلدي", desc: "", prices: { "S": 15, "M": 20, "L": 25 } },
+      { cat: "المقبلات", name: "طحينة", desc: "", prices: { "M": 20, "L": 30, "S": 35 } },
+      { cat: "المقبلات", name: "صوص سيزر حار", desc: "", prices: { "S": 20, "M": 30 } },
+      { cat: "المقبلات", name: "صوص شيدر", desc: "", prices: { "S": 20, "M": 30 } },
+      { cat: "المقبلات", name: "صوص رانش", desc: "", prices: { "S": 20, "M": 30 } },
+      { cat: "المقبلات", name: "أرز بسمتي", desc: "", prices: { "M": 25, "L": 30 } },
+
+      // البيتزا الإيطالي
+      { cat: "البيتزا الإيطالي", name: "بيتزا فراخ", desc: "", prices: { "S": 85, "M": 115, "L": 150 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا شيش", desc: "", prices: { "S": 85, "M": 115, "L": 150 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا زنجر حار", desc: "", prices: { "S": 85, "M": 115, "L": 150 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا كريسبي", desc: "", prices: { "S": 85, "M": 115, "L": 150 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا تشيكن رانش", desc: "", prices: { "S": 95, "M": 125, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا تشيكن هالبينو", desc: "قطع فراخ - فلفل هالبينو", prices: { "S": 90, "M": 120, "L": 155 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سوبر كرانشي", desc: "قطع زنجر - تركي مدخن - صوص شيدر", prices: { "S": 95, "M": 130, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا تشيكن باربكيو", desc: "قطع فراخ - مشروم - صوص باربكيو", prices: { "S": 95, "M": 130, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا لحمة مفرومة", desc: "", prices: { "S": 85, "M": 115, "L": 145 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سجق بلدي", desc: "", prices: { "S": 85, "M": 115, "L": 145 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا بسطرمة", desc: "", prices: { "S": 90, "M": 125, "L": 155 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سوسيس", desc: "", prices: { "S": 80, "M": 110, "L": 140 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا بيروني", desc: "", prices: { "S": 80, "M": 110, "L": 140 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا بيروني هالبينو", desc: "شرائح بيروني - فلفل هالبينو", prices: { "S": 85, "M": 115, "L": 145 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا تونة (قطع)", desc: "", prices: { "M": 135, "L": 170 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا جمبري", desc: "", prices: { "M": 145, "L": 180 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سي فوود", desc: "كلماري - كابوريا - جمبري", prices: { "M": 155, "L": 190 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سي رانش", desc: "كلماري - صوص رانش - كابوريا - جمبري", prices: { "M": 165, "L": 200 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا مارجريتا", desc: "", prices: { "S": 65, "M": 85, "L": 115 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا تشيز لافر", desc: "موتزاريلا - شيدر - فلمنك - رومي", prices: { "S": 80, "M": 115, "L": 145 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا أكلة تشيز لافر", desc: "موتزاريلا - شيدر - فلمنك - رومي - كيري - صوص شيدر", prices: { "S": 95, "M": 125, "L": 155 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا خضروات", desc: "", prices: { "S": 70, "M": 90, "L": 110 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا مشروم", desc: "", prices: { "S": 75, "M": 95, "L": 115 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا صيامي", desc: "", prices: { "S": 50, "M": 65, "L": 85 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا ميكس فراخ", desc: "فراخ - زنجر - كرسبي", prices: { "M": 135, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا سوبر سوبريم", desc: "بيروني - سوسيس - بيف - مشروم", prices: { "M": 135, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا ميكس مدخن", desc: "بيروني - تركي مدخن - جبنة كيري - صوص شيدر", prices: { "M": 135, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا ميكس أكلة", desc: "زنجر حار - بيروني - تركي مدخن - جبنة كيري - صوص شيدر", prices: { "M": 145, "L": 175 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا ميكس بيف", desc: "برجر لحم - لحم مفروم - بيف - صوص بيج تيستي", prices: { "M": 135, "L": 165 } },
+      { cat: "البيتزا الإيطالي", name: "سينا بارتس", desc: "", prices: { "سعر": 70 } },
+      { cat: "البيتزا الإيطالي", name: "بيتزا أكلة", desc: "ربع لحوم - ربع تشيز - ربع فراخ - ربع خضروات - صوابع جبنة موتزاريلا", prices: { "سعر": 185 } },
+
+      // البيتزا الشرقي وفطير
+      { cat: "البيتزا الشرقي", name: "شرقي فراخ", desc: "", prices: { "فطير S": 80, "فطير M": 120, "فطير L": 145, "شرقي S": 90, "شرقي M": 130, "شرقي L": 155 } },
+      { cat: "البيتزا الشرقي", name: "شرقي تشيكن هالبينو", desc: "قطع فراخ - فلفل هالبينو", prices: { "فطير S": 85, "فطير M": 125, "فطير L": 150, "شرقي S": 95, "شرقي M": 135, "شرقي L": 160 } },
+      { cat: "البيتزا الشرقي", name: "شرقي تشيكن باربكيو", desc: "قطع فراخ - مشروم - باربكيو", prices: { "فطير S": 95, "فطير M": 135, "فطير L": 160, "شرقي S": 105, "شرقي M": 145, "شرقي L": 170 } },
+      { cat: "البيتزا الشرقي", name: "شرقي تشيكن رانش", desc: "قطع فراخ - صوص رانش", prices: { "فطير S": 95, "فطير M": 130, "فطير L": 155, "شرقي S": 105, "شرقي M": 140, "شرقي L": 165 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سوبر كرانشي", desc: "قطع زنجر - تركي مدخن - صوص شيدر", prices: { "فطير S": 95, "فطير M": 135, "فطير L": 160, "شرقي S": 105, "شرقي M": 145, "شرقي L": 170 } },
+      { cat: "البيتزا الشرقي", name: "شرقي زنجر حار", desc: "", prices: { "فطير S": 80, "فطير M": 120, "فطير L": 145, "شرقي S": 90, "شرقي M": 130, "شرقي L": 155 } },
+      { cat: "البيتزا الشرقي", name: "شرقي كريسبي", desc: "", prices: { "فطير S": 80, "فطير M": 120, "فطير L": 145, "شرقي S": 90, "شرقي M": 130, "شرقي L": 155 } },
+      { cat: "البيتزا الشرقي", name: "شرقي لحمة مفرومة", desc: "", prices: { "فطير S": 80, "فطير M": 115, "فطير L": 140, "شرقي S": 90, "شرقي M": 125, "شرقي L": 150 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سجق اسكندراني", desc: "", prices: { "فطير S": 70, "فطير M": 100, "فطير L": 115, "شرقي S": 80, "شرقي M": 110, "شرقي L": 125 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سجق بلدي", desc: "", prices: { "فطير S": 80, "فطير M": 115, "فطير L": 140, "شرقي S": 90, "شرقي M": 125, "شرقي L": 150 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سجق بلدي وكيري", desc: "", prices: { "فطير S": 85, "فطير M": 120, "فطير L": 150, "شرقي S": 95, "شرقي M": 130, "شرقي L": 160 } },
+      { cat: "البيتزا الشرقي", name: "شرقي بسطرمة", desc: "", prices: { "فطير S": 80, "فطير M": 120, "فطير L": 145, "شرقي S": 90, "شرقي M": 130, "شرقي L": 155 } },
+      { cat: "البيتزا الشرقي", name: "شرقي بسطرمة وكيري", desc: "", prices: { "فطير S": 85, "فطير M": 125, "فطير L": 155, "شرقي S": 95, "شرقي M": 135, "شرقي L": 165 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سوسيس", desc: "", prices: { "فطير S": 70, "فطير M": 105, "فطير L": 125, "شرقي S": 80, "شرقي M": 115, "شرقي L": 135 } },
+      { cat: "البيتزا الشرقي", name: "شرقي بيروني", desc: "", prices: { "فطير S": 70, "فطير M": 105, "فطير L": 125, "شرقي S": 80, "شرقي M": 115, "شرقي L": 135 } },
+      { cat: "البيتزا الشرقي", name: "شرقي تونة (قطع)", desc: "", prices: { "فطير M": 140, "فطير L": 170, "شرقي M": 150, "شرقي L": 180 } },
+      { cat: "البيتزا الشرقي", name: "شرقي جمبري", desc: "", prices: { "فطير M": 150, "فطير L": 180, "شرقي M": 160, "شرقي L": 190 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سي فوود", desc: "", prices: { "فطير M": 165, "فطير L": 190, "شرقي M": 175, "شرقي L": 200 } },
+      { cat: "البيتزا الشرقي", name: "شرقي جبنة رومي", desc: "", prices: { "فطير S": 60, "فطير M": 80, "فطير L": 105, "شرقي S": 70, "شرقي M": 90, "شرقي L": 115 } },
+      { cat: "البيتزا الشرقي", name: "شرقي تشيز لافر", desc: "موتزاريلا - رومي - شيدر - كيري", prices: { "فطير S": 80, "فطير M": 115, "فطير L": 140, "شرقي S": 90, "شرقي M": 125, "شرقي L": 150 } },
+      { cat: "البيتزا الشرقي", name: "شرقي خضروات", desc: "", prices: { "فطير S": 50, "فطير M": 85, "فطير L": 110, "شرقي S": 60, "شرقي M": 95, "شرقي L": 120 } },
+      { cat: "البيتزا الشرقي", name: "شرقي مشروم", desc: "", prices: { "فطير S": 55, "فطير M": 95, "فطير L": 120, "شرقي S": 65, "شرقي M": 105, "شرقي L": 130 } },
+      { cat: "البيتزا الشرقي", name: "شرقي ميكس لحوم", desc: "سجق - سوسيس - لحمة مفرومة", prices: { "فطير M": 140, "فطير L": 165, "شرقي M": 150, "شرقي L": 175 } },
+      { cat: "البيتزا الشرقي", name: "شرقي ميكس فراخ", desc: "فراخ - زنجر - كرسبي", prices: { "فطير M": 140, "فطير L": 165, "شرقي M": 150, "شرقي L": 175 } },
+      { cat: "البيتزا الشرقي", name: "شرقي أكلة تشيز لافر", desc: "موتزاريلا - شيدر - فلمنك - رومي - كيري - صوص شيدر", prices: { "فطير M": 135, "فطير L": 160, "شرقي M": 145, "شرقي L": 170 } },
+      { cat: "البيتزا الشرقي", name: "شرقي سوبر سوبريم", desc: "بيروني - سوسيس - بيف - مشروم", prices: { "فطير M": 135, "فطير L": 160, "شرقي M": 145, "شرقي L": 170 } },
+      { cat: "البيتزا الشرقي", name: "شرقي ميكس مدخن", desc: "بيروني - تركي مدخن - جبنة كيري - صوص شيدر", prices: { "فطير M": 130, "فطير L": 155, "شرقي M": 140, "شرقي L": 165 } },
+      { cat: "البيتزا الشرقي", name: "شرقي ميكس أكلة", desc: "زنجر حار - بيروني - تركي مدخن - جبنة كيري - صوص شيدر", prices: { "فطير M": 140, "فطير L": 165, "شرقي M": 150, "شرقي L": 175 } },
+      { cat: "البيتزا الشرقي", name: "شرقي ميكس بيف", desc: "برجر لحم - لحم مفروم - بيف - صوص بيج تيستي", prices: { "فطير M": 125, "فطير L": 150, "شرقي M": 135, "شرقي L": 160 } }
     ];
 
+    function getMenu() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (_) {}
+      const initial = FULL_MENU.map((item, i) => ({ id: i + 1, img: "", ...item }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    let menu = getMenu();
     let cart = [];
+    let activeCat = "الكل";
+
+    function showToast(title, msg) {
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast").classList.add("show");
+    }
 
     function renderTabs() {
-      const cats = ["الكل", ...new Set(menuData.map(i => i.cat))];
-      const tabsHtml = cats.map((cat, idx) => 
-        `<button class="tab-btn ${idx === 0 ? 'active' : ''}" onclick="filterMenu('${cat}', this)">${cat}</button>`
+      const cats = ["الكل", ...new Set(menu.map(i => i.cat))];
+      document.getElementById("tabs").innerHTML = cats.map(c =>
+        `<button class="tab-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
       ).join("");
-      document.getElementById("tabs").innerHTML = tabsHtml;
-      renderMenu();
-    }
-
-    function filterMenu(cat, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderMenu(cat);
-    }
-
-    function renderMenu(filterCat = "الكل") {
-      const q = document.getElementById("search").value.toLowerCase();
-      const filtered = menuData.filter(item => {
-        const matchesCat = filterCat === "الكل" || item.cat === filterCat;
-        const matchesSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => { activeCat = btn.dataset.cat; renderTabs(); renderMenu(); });
       });
-
-      const menuHtml = filtered.map(item => `
-        <div class="card">
-          ${item.img ? `<img src="${item.img}" alt="${item.name}" class="card-img">` : ''}
-          <div class="card-body">
-            <div>
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
-              <div class="price">${item.price} ج.م</div>
-            </div>
-            <button onclick="addToCart(${item.id})">+</button>
-          </div>
-        </div>
-      `).join("");
-      document.getElementById("menu").innerHTML = menuHtml;
     }
 
-    function addToCart(id) {
-      const item = menuData.find(i => i.id === id);
-      const found = cart.find(c => c.id === id);
-      if (found) found.qty++;
-      else cart.push({ ...item, qty: 1 });
+    function renderMenu() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const list = menu.filter(item =>
+        (activeCat === "الكل" || item.cat === activeCat) &&
+        (!q || item.name.toLowerCase().includes(q) || (item.desc || "").toLowerCase().includes(q))
+      );
+      document.getElementById("menu").innerHTML = list.map(item => {
+        const btns = Object.entries(item.prices).map(([lbl, pr]) =>
+          `<button class="var-btn" onclick="addToCart(${item.id}, '${lbl.replace(/'/g, "\\'")}', ${pr})">${lbl === "سعر" ? "أضف" : lbl} • ${pr} ج.م</button>`
+        ).join("");
+        return `
+          <article class="card">
+            ${item.img ? `<img class="card-img" src="${item.img}" alt="${item.name}" />` : ""}
+            <div class="card-body">
+              <span class="badge">${item.cat}</span>
+              <h3>${item.name}</h3>
+              ${item.desc ? `<p>${item.desc}</p>` : ""}
+              <div class="variants">${btns}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id, lbl, pr) {
+      const item = menu.find(i => i.id === id);
+      if (!item) return;
+      const key = `${id}_${lbl}`;
+      const f = cart.find(c => c.key === key);
+      if (f) f.qty++;
+      else cart.push({ key, name: lbl === "سعر" ? item.name : `${item.name} (${lbl})`, price: pr, qty: 1 });
+      renderCart();
+    }
+
+    function changeQty(key, d) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += d;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
       renderCart();
     }
 
     function renderCart() {
-      const list = document.getElementById("cart-list");
-      if (cart.length === 0) {
-        list.innerHTML = "<p style='text-align: center; color: #888;'>العربة فارغة حالياً</p>";
-        document.getElementById("total").textContent = "0";
-        return;
-      }
-
+      const el = document.getElementById("cart-list");
+      if (!cart.length) { el.innerHTML = `<p style="text-align:center;color:#777;">السلة فارغة</p>`; document.getElementById("total").textContent = "0"; return; }
       let total = 0;
-      list.innerHTML = cart.map(item => {
-        total += item.price * item.qty;
-        return `
-          <div class="cart-row">
-            <span>${item.name} × ${item.qty}</span>
-            <span>${item.price * item.qty} ج.م</span>
-          </div>
-        `;
+      el.innerHTML = cart.map(c => {
+        total += c.price * c.qty;
+        return `<div class="cart-row"><div><strong>${c.name}</strong><br><small>${c.price * c.qty} ج.م</small></div><div><button class="qty-btn" onclick="changeQty('${c.key}',-1)">-</button> ${c.qty} <button class="qty-btn" onclick="changeQty('${c.key}',1)">+</button></div></div>`;
       }).join("");
-
       document.getElementById("total").textContent = total;
     }
 
-    // وظيفة إضافة صنف جديد مع تحميل الصورة من الجهاز
-    document.getElementById("btn-add-item").addEventListener("click", () => {
-      const name = document.getElementById("admin-name").value.trim();
-      const cat = document.getElementById("admin-cat").value.trim() || "أخرى";
-      const price = parseFloat(document.getElementById("admin-price").value);
-      const fileInput = document.getElementById("admin-img-file");
-      const desc = document.getElementById("admin-desc").value.trim();
-
-      if (!name || isNaN(price) || price <= 0) {
-        alert("يرجى إدخال اسم الصنف وسعر صحيح على الأقل.");
-        return;
-      }
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          addItemData(name, cat, price, e.target.result, desc);
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        addItemData(name, cat, price, "", desc);
-      }
-    });
-
-    function addItemData(name, cat, price, imgUrl, desc) {
-      const newItem = {
-        id: menuData.length + 1,
-        name: name,
-        cat: cat,
-        price: price,
-        img: imgUrl,
-        desc: desc
-      };
-
-      menuData.push(newItem);
-      renderTabs();
-
-      // تفريغ الحقول بعد الإضافة
-      document.getElementById("admin-name").value = "";
-      document.getElementById("admin-cat").value = "";
-      document.getElementById("admin-price").value = "";
-      document.getElementById("admin-img-file").value = "";
-      document.getElementById("admin-desc").value = "";
-
-      alert("تمت إضافة الصنف بنجاح إلى المنيو!");
-    }
-
-    async function sendOrder() {
-      if (!cart.length) return alert("اختر أصنافاً أولاً");
+    document.getElementById("send-order").addEventListener("click", async () => {
+      if (!cart.length) return showToast("السلة فارغة", "اختر أصنافاً أولاً.");
       const name = document.getElementById("cust-name").value.trim();
       const phone = document.getElementById("cust-phone").value.trim();
       const address = document.getElementById("cust-address").value.trim();
+      if (!name || !phone || !address) return showToast("بيانات ناقصة", "اكتب الاسم ورقم الموبايل والعنوان.");
 
-      if (!name || !phone || !address) {
-        alert("يرجى ملء الاسم ورقم الهاتف والعنوان لإتمام الطلب.");
-        return;
-      }
-
-      const lines = cart.map(c => `- ${c.name} × ${c.qty} = ${c.price * c.qty} ج.م`).join("\n");
+      const items = cart.map(c => `- ${c.name} × ${c.qty} = ${c.price * c.qty} ج.م`).join("\n");
       const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-
       try {
         await fetch("https://script.google.com/macros/s/AKfycbxjde17vx7gEebiDyGLI5Y2owwPMa6GJCeUpNQrjR-MP8vYpivD1jLLnRWFj_b2ehsveg/exec", {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ name, phone, address, items: lines, total })
+          method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, phone, address, items, total })
         });
-      } catch (err) {
-        console.error("Sheet sync failed:", err);
-      }
+      } catch (e) { console.error(e); }
+      cart = []; renderCart();
+      showToast("تم إرسال الطلب", "طلبك وصل للمطعم بنجاح.");
+    });
 
-      alert("تم إرسال الطلب للمطعم بنجاح!");
-      cart = [];
-      renderCart();
-    }
-
-    document.getElementById("search").addEventListener("input", () => renderMenu(document.querySelector(".tab-btn.active")?.innerText || "الكل"));
-    document.getElementById("send-order").addEventListener("click", sendOrder);
-
-    renderTabs();
-    renderCart();
+    document.getElementById("search").addEventListener("input", renderMenu);
+    document.getElementById("toast-close").addEventListener("click", () => document.getElementById("toast").classList.remove("show"));
+    renderTabs(); renderMenu(); renderCart();
   </script>
 </body>
 </html>
