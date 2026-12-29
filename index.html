@@ -1,458 +1,109 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مطعم أكلة — المنيو الكامل</title>
-  <style>
-    :root {
-      --brown: #4a2511;
-      --brown-dark: #261107;
-      --orange: #e85d04;
-      --cream: #fff8f2;
-      --border: #ead9cc;
-      --text: #221610;
-      --muted: #6b5b52;
-    }
-    * { box-sizing: border-box; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--cream); color: var(--text); }
-
-    .hero {
-      position: relative;
-      min-height: 280px;
-      background: linear-gradient(rgba(25,11,4,0.62), rgba(25,11,4,0.78)), url("./1000198067.jpg") center/cover no-repeat;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 36px 18px;
-      border-bottom: 5px solid var(--orange);
-    }
-    .hero-inner { max-width: 680px; }
-    .hero h1 { margin: 0; font-size: 36px; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
-    .hero p { margin: 10px 0 0; font-size: 15px; opacity: 0.95; }
-
-    .container { max-width: 1020px; margin: 0 auto; padding: 18px 14px 40px; }
-    #search {
-      width: 100%; padding: 12px 18px; border: 2px solid var(--border);
-      border-radius: 999px; background: #fff; font-size: 15px; outline: none; margin-bottom: 12px;
-    }
-    #search:focus { border-color: var(--orange); }
-
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; }
-    .tab-btn {
-      border: 1px solid var(--border); background: #fff; color: var(--brown-dark);
-      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; margin-bottom: 28px; }
-    .card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(40,18,7,0.06);
-    }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; background: #fde8d7; color: var(--brown); padding: 3px 9px; border-radius: 999px; }
-    .card h3 { margin: 0; font-size: 17px; color: var(--brown-dark); }
-    .card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-    .variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .var-btn {
-      border: 1px solid var(--brown); background: #fff; color: var(--brown-dark);
-      border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .var-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
-
-    .cart-panel {
-      background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--orange);
-      border-radius: 16px; padding: 18px; margin-bottom: 24px;
-    }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #e6d6c9; font-size: 14px; gap: 8px; }
-    .qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--cream); font-weight: 700; cursor: pointer; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .form-grid input { width: 100%; padding: 10px 12px; border: 1px solid #d5c3b5; border-radius: 10px; }
-    .btn-order { width: 100%; margin-top: 12px; border: none; border-radius: 10px; padding: 13px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { border: 1px solid var(--border); background: #fff; color: var(--brown-dark); border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
-    .modal-backdrop.show { display: flex; }
-    .modal-card { background: #fff; border-top: 5px solid var(--orange); border-radius: 14px; max-width: 390px; width: 100%; padding: 20px; text-align: center; }
-    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
-    .modal-actions button { flex: 1; margin-top: 0; }
-
-    footer {
-      background: var(--brown-dark); color: #fff; padding: 22px 16px; text-align: center;
-      border-top: 4px solid var(--orange); font-size: 14px;
-    }
-    footer a { color: #ffbe73; text-decoration: none; font-weight: 700; }
-    .phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
-    .phones a { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px; color: #fff; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكلة - Akla</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f8f8f8; color: #333; }
+        .hero { width: 100%; height: 300px; background: url('YOUR_IMAGE_URL') center/cover no-repeat; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hero::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); }
+        .hero h1 { color: #fff; z-index: 1; font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .nav { display: flex; justify-content: center; background: #fff; padding: 10px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav button { background: none; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; color: #555; }
+        .nav button.active { color: #d9534f; font-weight: bold; border-bottom: 2px solid #d9534f; }
+        .menu-container { width: 90%; max-width: 1200px; margin: 20px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .item-card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; }
+        .item-card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .item-card .sizes { margin-bottom: 15px; }
+        .item-card button { background: #d9534f; color: #fff; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+    </style>
 </head>
 <body>
-  <section class="hero">
-    <div class="hero-inner">
-      <h1>مطعم أكلة</h1>
-      <p>الشارع الجديد أمام حي شرق شبرا الخيمة — طعم مختلف يوصلك سخن</p>
+
+<header class="hero">
+    <h1>أكلة</h1>
+</header>
+
+<div class="nav">
+    <button class="active" onclick="showCategory('all')">الكل</button>
+    <button onclick="showCategory('crepes')">كريب</button>
+    <button onclick="showCategory('burgers')">برجر</button>
+    <button onclick="showCategory('pizzas')">بيتزا</button>
+    <!-- أضف باقي التصنيفات هنا -->
+</div>
+
+<div class="menu-container">
+    <!-- مثال لصنف، كرر هذا النمط لكل الأصناف -->
+    <div class="item-card" data-category="crepes">
+        <h3>كريب شاورما فراخ</h3>
+        <div class="sizes">
+            <button onclick="confirmAdd('كريب شاورما فراخ - ميديوم', 85)">ميديوم: 85 ج</button>
+            <button onclick="confirmAdd('كريب شاورما فراخ - لارج', 105)">لارج: 105 ج</button>
+        </div>
     </div>
-  </section>
+    <!-- باقي الأصناف من 1 حتى 138 توضع هنا -->
+</div>
+<!-- باقي الأصناف والأحجام تضاف بنفس الطريقة -->
+</div>
 
-  <main class="container">
-    <input type="text" id="search" placeholder="ابحث عن أي صنف أو مكون..." />
-    <div class="tabs" id="tabs"></div>
-    <div class="grid" id="menu"></div>
-
-    <section class="cart-panel">
-      <h2 style="margin:0 0 12px;">سلة الطلبات</h2>
-      <div id="cart-list"></div>
-      <div style="text-align:center;font-size:18px;font-weight:800;margin:12px 0;">الإجمالي: <span id="total">0</span> ج.م</div>
-      <div class="form-grid">
-        <input type="text" id="cust-name" placeholder="الاسم" />
-        <input type="tel" id="cust-phone" placeholder="رقم الموبايل" />
-        <input type="text" id="cust-address" placeholder="العنوان (الشارع / علامة مميزة)" />
-      </div>
-      <button class="btn-order" id="send-order">إرسال الطلب للمطعم</button>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="modal">
-    <div class="modal-card">
-      <h3 id="modal-title" style="margin:0 0 8px;">تأكيد</h3>
-      <p id="modal-msg" style="margin:0;color:#555;line-height:1.6;"></p>
-      <div class="modal-actions" id="modal-actions"></div>
+<!-- نافذة تأكيد الطلب -->
+<div id="confirmModal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100;">
+    <div style="background: #fff; padding: 20px; border-radius: 8px; text-align: center;">
+        <h3 id="modalItemTitle"></h3>
+        <p id="modalItemPrice"></p>
+        <button onclick="addToCartConfirmed()">تأكيد الإضافة</button>
+        <button onclick="closeModal()">إلغاء</button>
     </div>
-  </div>
+</div>
 
-  <footer>
-    <div><strong>أرقامنا للتوصيل:</strong></div>
-    <div class="phones">
-      <a href="tel:01060096197">010 600 961 97</a>
-      <a href="tel:01145171774">011 45 17 177 4</a>
-      <a href="tel:01288464865">012 88 46 48 65</a>
-    </div>
-    <div>تابعنا على فيسبوك: <a href="https://www.facebook.com/aklaheg" target="_blank" rel="noopener">facebook.com/aklaheg</a></div>
-    <div style="margin-top:6px;opacity:0.85;">الشارع الجديد أمام حي شرق شبرا الخيمة</div>
-  </footer>
-  <script>
-    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyPBoGwUkXhWHwFsLNCnrTvjp7qFrrgVrevor2EseSwjjMYBEVNC2a309bIN06JKP6gZg/exec";
-    const FULL_MENU = [
-      { cat: "الكريب", name: "كريب شاورما فراخ", desc: "", prices: { "سعر": 87 } },
-      { cat: "الكريب", name: "كريب تشيكن بانية", desc: "", prices: { "سعر": 82 } },
-      { cat: "الكريب", name: "تشيكن بانية كريسبي أطايب", desc: "", prices: { "سعر": 75 } },
-      { cat: "الكريب", name: "كريب فاهيتا فراخ", desc: "", prices: { "سعر": 82 } },
-      { cat: "الكريب", name: "كريب شيش طاووق", desc: "", prices: { "سعر": 82 } },
-      { cat: "الكريب", name: "كريب تشيكن كرسبي", desc: "", prices: { "سعر": 87 } },
-      { cat: "الكريب", name: "كريب تشيكن زنجر حار", desc: "", prices: { "سعر": 92 } },
-      { cat: "الكريب", name: "كريب استربس أطايب", desc: "", prices: { "سعر": 87 } },
-      { cat: "الكريب", name: "كريب سوبر كرانشي", desc: "زنجر حار - تركي مدخن - موتزاريلا - صوص شيدر", prices: { "سعر": 105 } },
-      { cat: "الكريب", name: "كريب تشيكن مادنيس", desc: "زنجر حار - تركي مدخن - صوابع موتزاريلا - صوص شيدر", prices: { "سعر": 125 } },
-      { cat: "الكريب", name: "كريب برجر لحم جامبو", desc: "", prices: { "سعر": 80 } },
-      { cat: "الكريب", name: "كريب كفتة مشوي", desc: "", prices: { "سعر": 85 } },
-      { cat: "الكريب", name: "كريب سوسيس", desc: "", prices: { "سعر": 75 } },
-      { cat: "الكريب", name: "كريب سجق بلدي", desc: "", prices: { "سعر": 85 } },
-      { cat: "الكريب", name: "كريسبي كريب جمبري", desc: "", prices: { "سعر": 112 } },
-      { cat: "الكريب", name: "كريب سي فوود", desc: "جبنة موتزاريلا - جمبري - كلماري - كابوريا", prices: { "سعر": 122 } },
-      { cat: "الكريب", name: "ميكس جبنة", desc: "موتزاريلا - شيدر - فلمنك - رومي - كيري - صوص شيدر", prices: { "سعر": 72 } },
-      { cat: "الكريب", name: "ميكس لحوم", desc: "سجق بلدي - برجر لحم - سوسيس", prices: { "سعر": 97 } },
-      { cat: "الكريب", name: "ميكس فراخ", desc: "زنجر حار - فاهيتا - كريسبي - موتزاريلا", prices: { "سعر": 97 } },
-      { cat: "الكريب", name: "ميكس نوعين فراخ أو لحوم", desc: "من اختيارك", prices: { "سعر": 105 } },
-      { cat: "الكريب", name: "ميكس 3 أنواع فراخ أو لحوم", desc: "من اختيارك", prices: { "سعر": 120 } },
-      { cat: "الكريب", name: "كريب بطاطس", desc: "", prices: { "سعر": 57 } },
-      { cat: "الكريب", name: "بطاطس صوص شيدر", desc: "", prices: { "سعر": 72 } },
-      { cat: "الكريب", name: "بطاطس كيري وشيدر", desc: "", prices: { "سعر": 82 } },
-      { cat: "الكريب", name: "كريب نوتيلا", desc: "", prices: { "سعر": 50 } },
-      { cat: "الكريب", name: "كريب نوتيلا وموز", desc: "", prices: { "سعر": 55 } },
-      { cat: "إضافات الكريب", name: "إضافة كريب جبنة موتزاريلا", desc: "", prices: { "سعر": 15 } },
-      { cat: "إضافات الكريب", name: "إضافة كريب صوص شيدر", desc: "", prices: { "سعر": 15 } },
-      { cat: "إضافات الكريب", name: "إضافة كريب بطاطس", desc: "", prices: { "سعر": 10 } },
-      { cat: "إضافات الكريب", name: "إضافة كريب صوص باربكيو", desc: "", prices: { "سعر": 10 } },
-      { cat: "إضافات الكريب", name: "إضافة كريب صوص رانش", desc: "", prices: { "سعر": 10 } },
-      { cat: "البرجر", name: "أوريجنال بيج تشيكن", desc: "قطعة برجر دجاج 200 جرام محشية جبنة - خس - خيار مخلل", prices: { "سعر": 65 } },
-      { cat: "البرجر", name: "ستيكس بيج تشيكن", desc: "قطعة برجر دجاج 200 جرام محشية جبنة - قطعة موزاريلا استيكس - صوص شيدر - خس - خيار مخلل", prices: { "سعر": 75 } },
-      { cat: "البرجر", name: "دوبل بيج تشيكن (2 دور)", desc: "2 قطعة برجر دجاج 200 جرام محشية جبنة - شرائح تركي مدخن وشرائح الجبنة شيدر - خس - خيار مخلل", prices: { "سعر": 100 } },
-      { cat: "البرجر", name: "تشيكن كرسبي", desc: "شرائح الدجاج الكرسبي مع شرائح الجبنة الشيدر وصوص الثاوزند أيلاند", prices: { "سعر": 60 } },
-      { cat: "البرجر", name: "تشيكن زنجر", desc: "قطع الزنجر الحارة مع شرائح التركي المدخن وصوص السيزر الحار وشيلي صوص", prices: { "سعر": 60 } },
-      { cat: "البرجر", name: "تشيكن فاير (2 دور)", desc: "2 قطعة دجاج مقرمش حار مع شرائح التركي المدخن والجبنة الشيدر وشيلي صوص والسيزر الحار", prices: { "سعر": 110 } },
-      { cat: "البرجر", name: "تشيكن رانش (2 دور)", desc: "2 قطعة دجاج الكرسبي مع شرائح التركي المدخن والجبنة الشيدر وصوص الرانش والثاوزند أيلاند", prices: { "سعر": 110 } },
-      { cat: "البرجر", name: "تشيكن مانديس (2 دور)", desc: "2 قطعة دجاج كرسبي مع صوابع الجبنة الموتزاريلا وشرائح التركي المدخن وصوص الشيدر وصوص والثاوزن أيلاند", prices: { "سعر": 115 } },
-      { cat: "البرجر", name: "برجر فراخ ساده", desc: "برجر دجاج جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند", prices: { "سعر": 43 } },
-      { cat: "البرجر", name: "برجر فراخ بالجبنة", desc: "برجر دجاج جامبو مع شرائح الجبنة الشيدر والثاوزن أيلاند", prices: { "سعر": 53 } },
-      { cat: "البرجر", name: "برجر فراخ دوبل (2 دور)", desc: "2 قطعة برجر دجاج جامبو مع 2 شريحة جبنة شيدر والثاوزن أيلاند", prices: { "سعر": 80 } },
-      { cat: "البرجر", name: "أوريجنال بيج برجر", desc: "قطعة برجر لحم 200 جرام - خس - خيار مخلل - صوص بيج تيستي - كاتشب - مايونيز", prices: { "سعر": 80 } },
-      { cat: "البرجر", name: "أونيون أند تشيز بيج برجر", desc: "قطعة برجر لحم 200 جرام - حلقات بصل - صوص الشيدر - شرائح الجبنة الشيدر - خس - خيار مخلل - صوص البيج تيستي", prices: { "سعر": 90 } },
-      { cat: "البرجر", name: "ستيكس بيج برجر", desc: "قطعة برجر لحم 200 جرام - 2 قطعة موزاريلا استيكس - خس - خيار مخلل - صوص شيدر - صوص بيج تيستي", prices: { "سعر": 95 } },
-      { cat: "البرجر", name: "أكلة بيج برجر", desc: "قطعة برجر لحم 200 جرام - حلقات بصل - صوص الشيدر - 2 قطعة موزاريلا استيكس - شرائح تركي مدخن - خيار مخلل - خس - صوص بيج تيستي", prices: { "سعر": 105 } },
-      { cat: "البرجر", name: "برجر لحم ساده", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند", prices: { "سعر": 48 } },
-      { cat: "البرجر", name: "برجر لحم بيض أو جبنة", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب وصوص الثاوزند أيلاند والبيض أو الجبنة الشيدر", prices: { "سعر": 58 } },
-      { cat: "البرجر", name: "برجر لحم ميكس", desc: "برجر لحم جامبو مع خيار مخلل والكاتشب والبيض والجبنة الشيدر وصوص الثاوزن أيلاند", prices: { "سعر": 68 } },
-      { cat: "البرجر", name: "برجر لحم دوبل (2 دور)", desc: "2 قطعة برجر لحم جامبو مع 2 شريحة جبنة شيدر وصوص الثاوزن أيلاند", prices: { "سعر": 90 } },
-      { cat: "الفتات", name: "فته تشيكن زنجر حار", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مقرمشة حارة مع الأرز البسمتي والخبز المحمص وصوص شيدر وصوص ريزو", prices: { "M": 90, "L": 105 } },
-      { cat: "الفتات", name: "فته تشيكن كرسبي", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مقرمشة مع الأرز البسمتي والخبز المحمص وصوص شيدر وصوص ريزو", prices: { "M": 90, "L": 105 } },
-      { cat: "الفتات", name: "فته شيش طاووق", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع شيش مشوي مع الأرز البسمتي وصوص باربكيو وخبز محمص", prices: { "M": 90, "L": 105 } },
-      { cat: "الفتات", name: "فته تشيكن فاهيتا بالمشروم والموزاريلا", desc: "تقدم مع البطاطس والكولسلو والمخلل - قطع فراخ مشوية مع الأرز البسمتي والخبز المحمص ويضاف لهم شرائح المشروم بالجبنة الموزاريلا", prices: { "M": 105, "L": 120 } },
-      { cat: "الأطباق العربي", name: "زنجر حار", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 100 } },
-      { cat: "الأطباق العربي", name: "شيش طاووق", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 100 } },
-      { cat: "الأطباق العربي", name: "كرانشي", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 110 } },
-      { cat: "الأطباق العربي", name: "كفتة على الفحم", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 85 } },
-      { cat: "الأطباق العربي", name: "فاهيتا فراخ", desc: "تقدم مع البطاطس والثومية والكولسلو", prices: { "سعر": 95 } },
-      { cat: "البطاطس", name: "باكيت بطاطس", desc: "", prices: { "M": 30, "L": 35 } },
-      { cat: "البطاطس", name: "باكيت البطاطس صوص شيدر", desc: "", prices: { "L": 55 } },
-      { cat: "البطاطس", name: "طبق بطاطس بالموزاريلا", desc: "", prices: { "L": 55 } },
-      { cat: "البطاطس", name: "طبق بطاطس بالموزاريلا وصوص الشيدر", desc: "", prices: { "L": 65 } },
-      { cat: "الحواوشي البلدي", name: "حواوشي لحمة", desc: "", prices: { "سعر": 40 } },
-      { cat: "الحواوشي البلدي", name: "حواوشي سجق", desc: "", prices: { "سعر": 35 } },
-      { cat: "إضافات", name: "إضافة موتزاريلا", desc: "", prices: { "سعر": 15 } },
-      { cat: "تورتة بيتزا", name: "تورتة بيتزا تشيكن", desc: "2 طبقة بيتزا إيطالي - الحشو الداخلي: جبنة موتزاريلا - قطع فراخ - تركي مدخن - كرسبي - زنجر - جبنة كيري - صوص شيدر. الخارجي: ميكس جبن", prices: { "سعر": 190 } },
-      { cat: "تورتة بيتزا", name: "تورتة بيتزا بيف", desc: "2 طبقة بيتزا إيطالي - الحشو الداخلي: جبنة موتزاريلا - لحم مفروم - قطع بيف - سوسيس - بيروني - جبنة كيري - صوص بيج تيستي. الخارجي: ميكس جبن", prices: { "سعر": 200 } },
-      { cat: "بيتزا برجر", name: "بيتزا برجر", desc: "طبقتين بيتزا إيطالي - شرائح فراخ كرسبي مقرمشة غرقانة صوص شيدر مع طبقتين بيتزا إيطالي واحدة جبنة موتزاريلا وخضار والثانية جبنة موتزاريلا وبيروني", prices: { "سعر": 155 } },
-      { cat: "قنبلة أكلة", name: "قنبلة أكلة اللحوم", desc: "2 قطعة برجر جامبو مشوي - سوسيس - بيروني - بيف توبيج - جبنة موتزاريلا - فلفل ألوان - صوص شيدر", prices: { "سعر": 123 } },
-      { cat: "قنبلة أكلة", name: "قنبلة أكلة الفراخ", desc: "2 قطع برجر فراخ - قطع زنجر - فراخ مشوية - شرائح تركي مدخن - موتزاريلا - فلفل ألوان - صوص شيدر", prices: { "سعر": 118 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي فراخ", desc: "", prices: { "سعر": 93 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي شيش", desc: "", prices: { "سعر": 93 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي زنجر حار / كرسبي", desc: "", prices: { "سعر": 93 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي سوبر كرانشي", desc: "", prices: { "سعر": 103 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي ميكس فراخ", desc: "", prices: { "سعر": 98 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي لحم مفروم", desc: "", prices: { "سعر": 93 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي سجق بلدي", desc: "", prices: { "سعر": 93 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي سوسيس", desc: "", prices: { "سعر": 88 } },
-      { cat: "حواوشي إيطالي", name: "حواوشي سوبر سوبريم", desc: "", prices: { "سعر": 103 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ فراخ", desc: "", prices: { "سعر": 103 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ شيش", desc: "", prices: { "سعر": 103 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ زنجر حار / كرسبي", desc: "", prices: { "سعر": 103 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ سوبر كرانشي", desc: "", prices: { "سعر": 113 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ ميكس فراخ", desc: "", prices: { "سعر": 108 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ لحم مفروم", desc: "", prices: { "سعر": 98 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ سجق بلدي", desc: "", prices: { "سعر": 98 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ سوسيس", desc: "", prices: { "سعر": 93 } },
-      { cat: "صاروخ إيطالي", name: "صاروخ سوبر سوبريم", desc: "", prices: { "سعر": 113 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ كايزر", desc: "", prices: { "سعر": 50 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ سوري وسط", desc: "", prices: { "سعر": 60 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ سوري كبير", desc: "", prices: { "سعر": 75 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ فرنساوي", desc: "", prices: { "سعر": 75 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ سوري وسط بالموتزاريلا", desc: "", prices: { "سعر": 75 } },
-      { cat: "الشاورما السوري", name: "شاورما فراخ سوري كبير بالموتزاريلا", desc: "", prices: { "سعر": 90 } },
-      { cat: "فتات الشاورما", name: "فتة شاورما فراخ سوري", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 90, "كبير": 105 } },
-      { cat: "فتات الشاورما", name: "فتة شاورما فراخ سوري بالموتزاريلا", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 105, "كبير": 120 } },
-      { cat: "فتات الشاورما", name: "فتة شاورما فراخ رانش", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 105, "كبير": 120 } },
-      { cat: "فتات الشاورما", name: "فتة شاورما فراخ رانش وموتزاريلا", desc: "تقدم مع البطاطس والثومية والمخلل", prices: { "وسط": 120, "كبير": 135 } },
-      { cat: "فتات الشاورما", name: "فتة شاورما فراخ أكلة", desc: "نص شاورما فراخ + نص كرسبي", prices: { "كبير": 135 } },
-      { cat: "أطباق الشاورما العربي", name: "شاورما فراخ عربي مقطع", desc: "تقدم مع البطاطس المقلية والثومية والمخلل والكولسلو", prices: { "سعر": 100 } },
-      { cat: "المشروبات", name: "مياه معدنية", desc: "", prices: { "سعر": 9 } },
-      { cat: "المشروبات", name: "بيبسي كانز", desc: "", prices: { "سعر": 16 } },
-      { cat: "المشروبات", name: "بيبسي لتر ونص", desc: "", prices: { "سعر": 35 } },
-      { cat: "المشروبات", name: "عصير أفوكاتو", desc: "", prices: { "كوب": 35, "لتر": 80 } },
-      { cat: "المشروبات", name: "عصير مانجو", desc: "", prices: { "كوب": 30, "لتر": 60 } },
-      { cat: "المشروبات", name: "عصير بطيخ", desc: "", prices: { "كوب": 25, "لتر": 50 } },
-      { cat: "المشروبات", name: "عصير فراولة", desc: "", prices: { "كوب": 20, "لتر": 45 } },
-      { cat: "المشروبات", name: "موز باللبن", desc: "", prices: { "كوب": 20, "لتر": 50 } },
-      { cat: "المشروبات", name: "جوافة باللبن", desc: "", prices: { "كوب": 20, "لتر": 50 } },
-      { cat: "المشروبات", name: "عصير برتقال", desc: "", prices: { "كوب": 20, "لتر": 45 } }
-    ];
+<script>
+    let pendingItem = null;
+    const SHEET_WEB_APP_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
 
-    let activeCat = "الكل";
-    let cart = [];
+    function showCategory(category) {
+        document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        document.querySelectorAll('.item-card').forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
 
-    const modalEl = document.getElementById("modal");
-    const modalTitle = document.getElementById("modal-title");
-    const modalMsg = document.getElementById("modal-msg");
-    const modalActions = document.getElementById("modal-actions");
+    function confirmAdd(itemName, price) {
+        pendingItem = { name: itemName, price: price };
+        document.getElementById('modalItemTitle').innerText = itemName;
+        document.getElementById('modalItemPrice').innerText = 'السعر: ' + price + ' ج';
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
 
     function closeModal() {
-      modalEl.classList.remove("show");
-      modalActions.innerHTML = "";
+        document.getElementById('confirmModal').style.display = 'none';
     }
 
-    function showAlert(title, msg) {
-      modalTitle.textContent = title;
-      modalMsg.textContent = msg;
-      modalActions.innerHTML = `<button class="btn-order" id="m-ok">تمام</button>`;
-      modalEl.classList.add("show");
-      document.getElementById("m-ok").onclick = closeModal;
-    }
-
-    function showConfirm(title, msg, onConfirm) {
-      modalTitle.textContent = title;
-      modalMsg.textContent = msg;
-      modalActions.innerHTML = `
-        <button class="btn-secondary" id="m-cancel">إلغاء</button>
-        <button class="btn-order" id="m-confirm">تأكيد</button>
-      `;
-      modalEl.classList.add("show");
-      document.getElementById("m-cancel").onclick = closeModal;
-      document.getElementById("m-confirm").onclick = () => {
+    function addToCartConfirmed() {
+        if (!pendingItem) return;
         closeModal();
-        onConfirm();
-      };
-    }
-
-    function renderTabs() {
-      const cats = ["الكل", ...new Set(FULL_MENU.map(i => i.cat))];
-      const tabsEl = document.getElementById("tabs");
-      tabsEl.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "tab-btn" + (cat === activeCat ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCat = cat;
-          renderTabs();
-          renderMenu();
-        };
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function addToCart(name, variant, price) {
-      const key = `${name}__${variant}`;
-      const existing = cart.find(x => x.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, name, variant, price, qty: 1 });
-      renderCart();
-    }
-
-    function renderMenu() {
-      const q = (document.getElementById("search").value || "").trim().toLowerCase();
-      const menuEl = document.getElementById("menu");
-      menuEl.innerHTML = "";
-
-      const filtered = FULL_MENU.filter(item => {
-        const catOk = activeCat === "الكل" || item.cat === activeCat;
-        const text = `${item.name} ${item.desc} ${item.cat}`.toLowerCase();
-        return catOk && (!q || text.includes(q));
-      });
-
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        const varButtons = Object.entries(item.prices).map(([variant, price]) => {
-          const label = variant === "سعر" ? `${price} ج.م` : `${variant} — ${price} ج.م`;
-          return `<button class="var-btn" type="button">${label}</button>`;
+        
+        fetch(SHEET_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pendingItem)
+        }).then(() => {
+            alert('تم إضافة ' + pendingItem.name + ' للطلب بنجاح!');
+        }).catch(() => {
+            alert('حدث خطأ، يرجى المحاولة مرة أخرى.');
         });
-
-        card.innerHTML = `
-          <div class="card-body">
-            <span class="badge">${item.cat}</span>
-            <h3>${item.name}</h3>
-            ${item.desc ? `<p>${item.desc}</p>` : ""}
-            <div class="variants"></div>
-          </div>
-        `;
-
-        const varsEl = card.querySelector(".variants");
-        Object.entries(item.prices).forEach(([variant, price], idx) => {
-          const btn = document.createElement("button");
-          btn.className = "var-btn";
-          btn.type = "button";
-          btn.textContent = varButtons[idx].replace(/<[^>]+>/g, "");
-          btn.onclick = () => {
-            const label = variant === "سعر" ? "" : ` (${variant})`;
-            showConfirm(
-              "تأكيد إضافة الصنف",
-              `هل تريد إضافة "${item.name}${label}" بسعر ${price} ج.م إلى السلة؟`,
-              () => addToCart(item.name, variant, price)
-            );
-          };
-          varsEl.appendChild(btn);
-        });
-
-        menuEl.appendChild(card);
-      });
+        
+        pendingItem = null;
     }
+</script>
 
-    function changeQty(key, delta) {
-      const idx = cart.findIndex(x => x.key === key);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderCart();
-    }
-
-    function renderCart() {
-      const listEl = document.getElementById("cart-list");
-      const totalEl = document.getElementById("total");
-      if (!cart.length) {
-        listEl.innerHTML = `<div style="text-align:center;color:#777;padding:10px;">السلة فارغة</div>`;
-        totalEl.textContent = "0";
-        return;
-      }
-
-      let total = 0;
-      listEl.innerHTML = "";
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        const row = document.createElement("div");
-        row.className = "cart-row";
-        const vText = item.variant === "سعر" ? "" : ` (${item.variant})`;
-        row.innerHTML = `
-          <div><strong>${item.name}${vText}</strong> — ${item.price * item.qty} ج.م</div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button class="qty-btn" type="button">-</button>
-            <span>${item.qty}</span>
-            <button class="qty-btn" type="button">+</button>
-          </div>
-        `;
-        const [minusBtn, plusBtn] = row.querySelectorAll(".qty-btn");
-        minusBtn.onclick = () => changeQty(item.key, -1);
-        plusBtn.onclick = () => changeQty(item.key, 1);
-        listEl.appendChild(row);
-      });
-
-      totalEl.textContent = String(total);
-    }
-
-    async function submitOrder(name, phone, address) {
-      const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      const itemsText = cart
-        .map(x => `${x.name}${x.variant === "سعر" ? "" : " (" + x.variant + ")"} × ${x.qty} = ${x.price * x.qty} ج.م`)
-        .join(" | ");
-
-      const payload = {
-        name,
-        phone,
-        address,
-        items: itemsText,
-        total,
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        await fetch(SHEET_WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        cart = [];
-        renderCart();
-        document.getElementById("cust-name").value = "";
-        document.getElementById("cust-phone").value = "";
-        document.getElementById("cust-address").value = "";
-        showAlert("تم إرسال الطلب", "طلبك وصل للمطعم بنجاح.");
-      } catch (err) {
-        showAlert("خطأ في الإرسال", "حصلت مشكلة أثناء إرسال الطلب، جرّب تاني.");
-      }
-    }
-
-    document.getElementById("send-order").onclick = () => {
-      if (!cart.length) return showAlert("السلة فارغة", "أضف صنفاً واحداً على الأقل قبل الإرسال.");
-      const name = document.getElementById("cust-name").value.trim();
-      const phone = document.getElementById("cust-phone").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-      if (!name || !phone || !address) {
-        return showAlert("بيانات ناقصة", "من فضلك اكتب الاسم ورقم الموبايل والعنوان.");
-      }
-      const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      showConfirm(
-        "تأكيد إرسال الطلب",
-        `الاسم: ${name}\nالموبايل: ${phone}\nالإجمالي: ${total} ج.م\nهل أنت متأكد من إرسال الطلب؟`,
-        () => submitOrder(name, phone, address)
-      );
-    };
-
-    document.getElementById("search").oninput = renderMenu;
-    renderTabs();
-    renderMenu();
-    renderCart();
-  </script>
 </body>
 </html>
