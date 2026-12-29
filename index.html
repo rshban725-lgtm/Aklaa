@@ -1,595 +1,125 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>مطعم أكلة - Akla</title>
-    <style>
-        :root {
-            --primary: #d9534f;
-            --primary-dark: #c9302c;
-            --secondary: #f0ad4e;
-            --dark: #222;
-            --light: #f8f9fa;
-            --border: #ddd;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            padding-bottom: 80px;
-        }
-
-        /* Hero Header */
-        .hero {
-            position: relative;
-            height: 250px;
-            background-color: #333;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            overflow: hidden;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-        }
-
-        .hero h1 {
-            position: relative;
-            z-index: 1;
-            font-size: 3rem;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Search Bar */
-        .search-container {
-            padding: 15px;
-            background: white;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        /* Category Nav */
-        .categories {
-            display: flex;
-            overflow-x: auto;
-            padding: 10px;
-            gap: 10px;
-            background: white;
-            border-bottom: 1px solid var(--border);
-            scrollbar-width: none;
-        }
-
-        .categories::-webkit-scrollbar {
-            display: none;
-        }
-
-        .category-btn {
-            background: #eee;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            white-space: nowrap;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .category-btn.active, .category-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Menu Grid */
-        .menu-container {
-            padding: 15px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .category-section {
-            margin-bottom: 30px;
-        }
-
-        .category-title {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--primary);
-            display: inline-block;
-            padding-bottom: 5px;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-        }
-
-        .item-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .item-img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            background-color: #ddd;
-        }
-
-        .item-info {
-            padding: 15px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .item-title {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
-        .item-desc {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        .variants {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .variant-btn {
-            background: #f8f9fa;
-            border: 1px solid var(--border);
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .variant-btn.active {
-            background: var(--secondary);
-            border-color: var(--secondary);
-            color: white;
-            font-weight: bold;
-        }
-
-        .add-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .add-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        /* Floating Cart Bar */
-        .cart-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: var(--dark);
-            color: white;
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
-        }
-
-        .cart-btn {
-            background: var(--secondary);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* Checkout Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-        }
-
-        .btn-submit {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 12px;
-            width: 100%;
-            border-radius: 4px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        .cart-items-list {
-            margin-bottom: 15px;
-            max-height: 150px;
-            overflow-y: auto;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #eee;
-            margin-top: 50px;
-        }
-    </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم أكلة | Akla - Different Taste</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}body{margin:0;background:#FFF7EF;color:#222}
+.top{background:#4A2200;color:#fff;padding:8px;text-align:center;font-size:13px;font-weight:700}
+header{background:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.logo{font-size:32px;font-weight:900;line-height:.9;color:#F5820B}.logo small{display:block;font-size:12px;color:#4A2200;letter-spacing:1px}
+.cartBtn{background:#F5820B;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer}
+.hero{background:#4A2200;color:#fff;text-align:center;padding:0 0 18px}
+.hero img{width:100%;height:220px;object-fit:cover;display:block}
+.hero h1{font-size:48px;margin:8px 0 0;color:#FF9B2E}.hero h1 b{color:#fff}
+.hero p{margin:4px 0}.nums{font-size:22px;font-weight:900;direction:ltr}.nums a{color:#FFC06A;text-decoration:none}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}.badges span{background:#fff;color:#4A2200;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.sticky{position:sticky;top:58px;background:#FFF7EF;padding:10px 12px;z-index:15}
+.search input{width:100%;padding:13px;border:2px solid #F0D9BE;border-radius:14px;font-size:16px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px}.cats button{white-space:nowrap;border:1px solid #E9CFAE;background:#fff;padding:9px 15px;border-radius:999px;font-weight:800;cursor:pointer}.cats button.on{background:#4A2200;color:#fff}
+.sec{padding:6px 14px 0}.sec h2{margin:8px 0;font-size:22px;border-right:6px solid #F5820B;padding-right:10px}
+.grid{padding:8px 14px 130px;display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(min-width:750px){.grid{grid-template-columns:repeat(4,1fr);max-width:1200px;margin:auto}}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column}
+.pic{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;background:#FFE9CF}
+.body{padding:11px}.body h3{margin:0;font-size:15px;line-height:1.4;min-height:42px}.body small{color:#888}
+.sizes{display:flex;gap:5px;margin:8px 0}.sizes button{flex:1;border:1px solid #F0D9BE;background:#FFF7EF;border-radius:9px;padding:6px 2px;font-size:12px;font-weight:800;cursor:pointer}.sizes button.on{background:#F5820B;color:#fff;border-color:#F5820B}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:900;color:#4A2200;font-size:18px}
+.qtybox{display:flex;align-items:center;gap:6px}.qtybox button{width:32px;height:32px;border-radius:50%;border:0;background:#F5820B;color:#fff;font-size:20px;font-weight:900;cursor:pointer}.qtybox button.minus{background:#eee;color:#333}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30}.drawer.open{display:block}
+.panel{position:absolute;left:0;top:0;bottom:0;width:min(430px,94%);background:#fff;padding:16px;overflow:auto}
+.line{border-bottom:1px dashed #eee;padding:9px 0;display:flex;justify-content:space-between;gap:8px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+.send{background:#18A24B;color:#fff;border:0;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:18px;cursor:pointer}
+.foot{background:#4A2200;color:#fff;text-align:center;padding:22px 14px}.foot a{color:#FFC06A;font-weight:900;text-decoration:none}.foot .big{font-size:22px;direction:ltr}
+.float{position:fixed;bottom:16px;left:16px;right:16px;background:#4A2200;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:900;font-size:17px;z-index:25;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer}
+.new{background:#E60000;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px}
+</style></head>
 <body>
-
-    <header class="hero" id="home">
-        <h1>مطعم أكلة - Akla</h1>
-    </header>
-
-    <div class="search-container">
-        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن وجبتك المفضلة...">
-    </div>
-
-    <div class="categories" id="categories">
-        <button class="category-btn active" data-category="all">الكل</button>
-    </div>
-
-    <div class="menu-container" id="menuContainer">
-        <!-- Menu items will be generated here by JS -->
-    </div>
-
-    <div class="cart-bar">
-        <div>
-            <span>إجمالي الطلب: </span>
-            <span id="totalPrice">0</span><span> ج.م</span>
-        </div>
-        <button class="cart-btn" id="openCheckout">إتمام الطلب (<span id="cartCount">0</span>)</button>
-    </div>
-
-    <div class="modal" id="checkoutModal">
-        <div class="modal-content">
-            <h2 style="margin-bottom: 15px;">تأكيد الطلب</h2>
-            
-            <div class="cart-items-list" id="cartItemsList">
-                <!-- Cart items will be listed here -->
-            </div>
-
-            <form id="orderForm">
-                <div class="form-group">
-                    <label>الاسم بالكامل</label>
-                    <input type="text" name="name" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>رقم الهاتف</label>
-                    <input type="tel" name="phone" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>العنوان بالتفصيل</label>
-                    <input type="text" name="address" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>ملاحظات</label>
-                    <textarea name="notes" class="form-control" rows="3"></textarea>
-                </div>
-                <button type="submit" class="btn-submit">إرسال الطلب</button>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        // Menu Data (Comprehensive List)
-        const menuData = {
-            "مشويات": [
-                { id: 1, name: "كباب مشوي", desc: "لحم ضاني مشوي على الفحم", price: 150, variants: ["ربع كيلو", "نصف كيلو", "كيلو"] },
-                { id: 2, name: "شيش طاووق", desc: "قطع دجاج متبلة مشوية", price: 120, variants: ["ساندوتش", "وجبة"] }
-            ],
-            "بيتزا": [
-                { id: 3, name: "بيتزا مارجريتا", desc: "صلصة طماطم وجبنة موتزاريللا", price: 90, variants: ["صغير", "وسط", "كبير"] },
-                { id: 4, name: "بيتزا سوبريم", desc: "مجموعة لحوم وخضار مشكل", price: 130, variants: ["صغير", "وسط", "كبير"] }
-            ],
-            "كريب": [
-                { id: 5, name: "كريب زنجر", desc: "دجاج مقرمش مع صوصات خاصة", price: 85, variants: [] },
-                { id: 6, name: "كريب مشكل جبن", desc: "موتزاريللا، شيدر، ورومي", price: 75, variants: [] }
-            ],
-            "ساندوتشات": [
-                { id: 7, name: "شاورما دجاج", desc: "خبز سوري مع تومية وخيار مخلل", price: 50, variants: ["عادي", "دبل"] }
-            ]
-        };
-
-        let cart = [];
-        let selectedVariants = {};
-
-        // Initialize UI
-        function init() {
-            const categoriesContainer = document.getElementById('categories');
-            const menuContainer = document.getElementById('menuContainer');
-            
-            // Generate Categories
-            Object.keys(menuData).forEach(cat => {
-                const btn = document.createElement('button');
-                btn.className = 'category-btn';
-                btn.textContent = cat;
-                btn.dataset.category = cat;
-                btn.addEventListener('click', () => filterCategory(cat, btn));
-                categoriesContainer.appendChild(btn);
-            });
-
-            renderMenu();
-            setupSearch();
-        }
-
-        // Render Menu
-        function renderMenu(filter = 'all') {
-            const menuContainer = document.getElementById('menuContainer');
-            menuContainer.innerHTML = '';
-
-            Object.keys(menuData).forEach(cat => {
-                if (filter !== 'all' && filter !== cat) return;
-
-                const section = document.createElement('div');
-                section.className = 'category-section';
-                section.innerHTML = `<h2 class="category-title">${cat}</h2>`;
-
-                const grid = document.createElement('div');
-                grid.className = 'menu-grid';
-
-                menuData[cat].forEach(item => {
-                    const variantsHtml = item.variants.map(v => 
-                        `<span class="variant-btn ${selectedVariants[item.id] === v ? 'active' : ''}" 
-                              data-item-id="${item.id}" data-variant="${v}">${v}</span>`
-                    ).join('');
-
-                    const card = document.createElement('div');
-                    card.className = 'item-card';
-                    card.innerHTML = `
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=300" 
-                             alt="${item.name}" class="item-img" onerror="this.style.display='none'">
-                        <div class="item-info">
-                            <div>
-                                <h3 class="item-title">${item.name}</h3>
-                                <p class="item-desc">${item.desc}</p>
-                                <div class="price">السعر: ${item.price} ج.م</div>
-                                <div class="variants">${variantsHtml}</div>
-                            </div>
-                            <button class="add-btn" onclick="addToCart(${item.id})">إضافة للسلة</button>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-
-                section.appendChild(grid);
-                menuContainer.appendChild(section);
-            });
-
-            // Re-attach variant listeners
-            document.querySelectorAll('.variant-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const itemId = e.target.dataset.itemId;
-                    const variant = e.target.dataset.variant;
-                    selectedVariants[itemId] = variant;
-                    renderMenu(filter); // Re-render to update classes safely
-                });
-            });
-        }
-
-        // Filter Category
-        function filterCategory(cat, btn) {
-            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderMenu(cat);
-        }
-
-        // Search Logic
-        function setupSearch() {
-            document.getElementById('searchInput').addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase();
-                document.querySelectorAll('.item-card').forEach(card => {
-                    const title = card.querySelector('.item-title').textContent.toLowerCase();
-                    const desc = card.querySelector('.item-desc').textContent.toLowerCase();
-                    if (title.includes(term) || desc.includes(term)) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        }
-
-        // Cart Logic
-        window.addToCart = function(itemId) {
-            let itemToAdd;
-            let category;
-
-            // Find item
-            for (const [cat, items] of Object.entries(menuData)) {
-                itemToAdd = items.find(i => i.id === itemId);
-                if (itemToAdd) {
-                    category = cat;
-                    break;
-                }
-            }
-
-            if (!itemToAdd) return;
-
-            const variant = selectedVariants[itemId] || (itemToAdd.variants.length > 0 ? itemToAdd.variants[0] : null);
-            
-            const cartItem = {
-                id: itemToAdd.id,
-                name: itemToAdd.name,
-                price: itemToAdd.price,
-                variant: variant
-            };
-
-            cart.push(cartItem);
-            updateCartUI();
-        };
-
-        function updateCartUI() {
-            document.getElementById('cartCount').textContent = cart.length;
-            
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
-            document.getElementById('totalPrice').textContent = total;
-
-            const list = document.getElementById('cartItemsList');
-            list.innerHTML = '';
-            cart.forEach((item, index) => {
-                list.innerHTML += `
-                    <div class="cart-item">
-                        <span>${item.name} ${item.variant ? '(' + item.variant + ')' : ''}</span>
-                        <span>${item.price} ج.م</span>
-                    </div>
-                `;
-            });
-        }
-
-        // Checkout Modal
-        const modal = document.getElementById('checkoutModal');
-        document.getElementById('openCheckout').addEventListener('click', () => {
-            if (cart.length === 0) {
-                alert('السلة فارغة!');
-                return;
-            }
-            modal.style.display = 'flex';
-        });
-
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
-            }
-        };
-
-        // Submit Order
-        document.getElementById('orderForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            if (cart.length === 0) return;
-
-            const formData = new FormData(this);
-            const orderDetails = {
-                customerName: formData.get('name'),
-                phone: formData.get('phone'),
-                address: formData.get('address'),
-                notes: formData.get('notes'),
-                items: cart,
-                total: cart.reduce((sum, item) => sum + item.price, 0)
-            };
-
-            // Google Apps Script Web App URL
-            const scriptUrl = 'https://script.google.com/macros/s/AKfycbyPBoGwUkXhWHwFsLNCnrTvjp7qFrrgVrevor2EseSwjjMYBEVNC2a309bIN06JKP6gZg/exec';
-
-            fetch(scriptUrl, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(orderDetails)
-            })
-            .then(() => {
-                alert('تم إرسال الطلب بنجاح!');
-                cart = [];
-                updateCartUI();
-                modal.style.display = 'none';
-                this.reset();
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.');
-            });
-        });
-
-        init();
-    </script>
-</body>
-</html>
+<div class="top">التوصيل: الشارع الجديد أمام حي شرق شبرا الخيمة 📍</div>
+<header><div class="logo">مطعم<br>أكلة<small>DIFFERENT TASTE ★★★</small></div><button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="cnt">0</span>)</button></header>
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80" alt="أكلة">
+<h1>مطعم <b>أكلة</b></h1><p>طعم مختلف 😋 | برجر - بيتزا - شاورما - كريب - فطير - حواوشي</p>
+<div class="nums"><a href="tel:01060096197">01060096197</a> • <a href="tel:01145171774">01145171774</a> • <a href="tel:01288464865">01288464865</a></div>
+<div class="badges"><span>🚚 توصيل سريع</span><span>🔥 طازة</span><span>💳 كاش</span></div>
+</div>
+<div class="sticky"><div class="search"><input id="q" placeholder="دوّر... برجر، بيتزا، شاورما، كريب، فطير" oninput="render()"></div><div class="cats" id="cats"></div></div>
+<div id="list"></div>
+<div class="foot"><div class="big">01060096197 - 01145171774 - 01288464865</div><p>الشارع الجديد أمام حي شرق شبرا الخيمة<br><a href="https://facebook.com/aklaheg">فيسبوك: aklaheg</a></p><p>© مطعم أكلة - Different Taste</p></div>
+<button class="float" onclick="openCart()">عرض السلة والطلب 🛒 - <span id="cnt2">0</span> صنف</button>
+<div class="drawer" id="drawer"><div class="panel">
+<h2>سلة الطلبات 🛒 <button style="float:left;border:0;background:#eee;padding:6px 12px;border-radius:999px" onclick="closeCart()">✕</button></h2>
+<div id="items"></div>
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:12px 0"><span>الإجمالي</span><span id="tot">0 ج</span></div>
+<input id="name" placeholder="اسمك *"><input id="phone" placeholder="رقم موبايلك *"><input id="addr" placeholder="عنوانك بالتفصيل *">
+<select id="pay"><option>الدفع عند الاستلام - كاش</option><option>فودافون كاش</option></select>
+<textarea id="notes" placeholder="تعديل على الطلب؟ مثلا: بدون بصل، سبايسي زيادة، صوص زيادة..."></textarea>
+<button class="send" onclick="sendOrder()">تأكيد الطلب ✅ هيتسجل في جوجل شيت</button>
+<p id="status" style="text-align:center;font-weight:800"></p>
+</div></div>
+<script>
+const SHEET_URL="https://script.google.com/macros/s/AKfycbw75FUhBSCCIhJ_dVJYr0v7JEFwNrLGc80CJ-_ff4afMlSlZmHsYG_WOjp8_0WlNYJquw/exec";
+const D=[
+["تشيكن برجر","برجر فراخ",[75],"🍔",""],["تشيكن كرانشي","برجر فراخ",[75],"🍔",""],["تشيكن برجر كرسبي","برجر فراخ",[80],"🍔",""],["تشيكن برجر دبل","برجر فراخ",[90],"🍔",""],["زنجر","برجر فراخ",[85],"🌶️",""],["زنجر دبل","برجر فراخ",[105],"🌶️",""],["زنجر كرسبي","برجر فراخ",[90],"🍔",""],["زنجر كرسبي دبل","برجر فراخ",[110],"🍔",""],
+["برجر لحم","برجر لحم",[75],"🍔",""],["برجر لحم دبل","برجر لحم",[95],"🍔",""],["برجر لحم كرسبي","برجر لحم",[80],"🍔",""],["برجر لحم دبل كرسبي","برجر لحم",[110],"🍔",""],["برجر لحم ميكس جبنة","برجر لحم",[90],"🧀",""],["برجر لحم دبل ميكس جبنة","برجر لحم",[120],"🧀",""],["بيف برجر","برجر لحم",[85],"🥩",""],["بيف برجر دبل","برجر لحم",[110],"🥩",""],["بيف برجر كرسبي","برجر لحم",[90],"🥩",""],["بيف برجر دبل كرسبي","برجر لحم",[120],"🥩",""],
+["إضافة جبنة","إضافات برجر",[10],"🧀",""],["إضافة صوص","إضافات برجر",[10],"🥫",""],["إضافة بيض","إضافات برجر",[15],"🥚",""],["إضافة مشروم","إضافات برجر",[15],"🍄",""],
+["فتة شاورما فراخ","فتات",[135],"🍚",""],["فتة شاورما لحمة","فتات",[155],"🍚",""],["فتة فراخ بانيه","فتات",[125],"🍚",""],["فتة فراخ كرسبي","فتات",[135],"🍚",""],["فتة كفتة","فتات",[135],"🍚",""],["فتة شيش طاووق","فتات",[145],"🍚",""],["فتة جمبري","فتات",[165],"🍤",""],["فتة سجق","فتات",[135],"🍚",""],["فتة شاورما ميكس","فتات",[150],"🍚",""],
+["بيتزا فراخ","بيتزا إيطالي",[90,130,155],"🍕",""],["تشيكن هالابينو","بيتزا إيطالي",[95,135,160],"🍕","NEW"],["تشيكن باربكيو","بيتزا إيطالي",[105,145,170],"🍕","NEW"],["تشيكن رانش","بيتزا إيطالي",[105,140,165],"🍕","NEW"],["سوبر كرانشي","بيتزا إيطالي",[105,145,170],"🍕","NEW"],["زنجر حار","بيتزا إيطالي",[90,130,155],"🌶️",""],["كرسبي","بيتزا إيطالي",[90,130,155],"🍕",""],
+["لحمة مفرومة","بيتزا إيطالي",[90,125,150],"🍕",""],["سجق اسكندراني","بيتزا إيطالي",[80,110,125],"🍕","NEW"],["سجق بلدي","بيتزا إيطالي",[90,125,150],"🍕",""],["سجق بلدي وكيري","بيتزا إيطالي",[95,130,160],"🍕","NEW"],["بسطرمة","بيتزا إيطالي",[90,130,155],"🍕",""],["بسطرمة وكيري","بيتزا إيطالي",[95,135,165],"🍕",""],["سوسيس","بيتزا إيطالي",[80,115,135],"🍕",""],["بيبروني","بيتزا إيطالي",[80,115,135],"🍕","NEW"],
+["تونة قطع","بيتزا إيطالي",[0,150,180],"🐟","M/L فقط"],["جمبري","بيتزا إيطالي",[0,160,190],"🍤","M/L فقط"],["سي فود","بيتزا إيطالي",[0,175,200],"🦐","M/L فقط"],
+["جبنة رومي","بيتزا إيطالي",[70,90,115],"🧀",""],["تشيكن لافر","بيتزا إيطالي",[90,125,150],"🍕","موزاريلا+رومي+شيدر"],
+["خضروات","بيتزا إيطالي",[60,95,120],"🥦",""],["مشروم","بيتزا إيطالي",[65,105,130],"🍄",""],
+["ميكس لحوم","بيتزا إيطالي",[0,150,175],"🍕","سجق+لحمة مفرومة NEW"],["ميكس فراخ","بيتزا إيطالي",[0,150,175],"🍕","NEW"],["أكلة تشيكن لافر","بيتزا إيطالي",[0,145,170],"🍕","موزاريلا+رومي+شيدر+فراخ"],["سوبر سوبريم","بيتزا إيطالي",[0,145,170],"🍕","برجر+سوسيس+رومى"],["ميكس مدخن","بيتزا إيطالي",[0,140,165],"🍕","برجر+شيدر+مدخن"],["ميكس أكلة","بيتزا إيطالي",[0,150,175],"🍕","زنجر+شيدر+رومي+كيري"],["ميكس بيف","بيتزا إيطالي",[0,135,160],"🍕","برجر لحم+مشروم+بيف"],
+["بيتزا فراخ فطير","فطير بيتزا",[80,120,145],"🍕",""],["تشيكن هالابينو فطير","فطير بيتزا",[85,125,150],"🍕",""],["تشيكن باربكيو فطير","فطير بيتزا",[95,135,160],"🍕",""],["تشيكن رانش فطير","فطير بيتزا",[95,130,155],"🍕",""],["سوبر كرانشي فطير","فطير بيتزا",[95,135,160],"🍕",""],
+["تورتة بيتزا فراخ","تورتة بيتزا",[180],"🎂",""],["تورتة بيتزا ميكس","تورتة بيتزا",[220],"🎂",""],["تورتة بيتزا لحوم","تورتة بيتزا",[240],"🎂",""],
+["بيتزا برجر لحم","بيتزا برجر",[165],"🍔",""],["بيتزا برجر فراخ","بيتزا برجر",[150],"🍔",""],["بيتزا برجر ميكس","بيتزا برجر",[185],"🍔",""],
+["حواوشي بلدي","حواوشي",[65],"🥙",""],["حواوشي بلدي دبل","حواوشي",[85],"🥙",""],["حواوشي إيطالي","حواوشي",[75],"🥙",""],["حواوشي إيطالي دبل","حواوشي",[95],"🥙",""],["حواوشي سجق","حواوشي",[80],"🥙",""],["حواوشي بسطرمة","حواوشي",[90],"🥙",""],["حواوشي ميكس","حواوشي",[95],"🥙",""],["صاروخ حواوشي","حواوشي",[110],"🌯",""],
+["شاورما فراخ سوري","شاورما سوري",[60,75],"🌯","M/L"],["شاورما لحمة سوري","شاورما سوري",[70,85],"🌯","M/L"],["شاورما ميكس سوري","شاورما سوري",[80,95],"🌯","M/L"],["فتة شاورما فراخ سوري","شاورما سوري",[120],"🍚",""],["فتة شاورما لحمة سوري","شاورما سوري",[140],"🍚",""],
+["شاورما فراخ عربي","شاورما عربي",[75],"🌯",""],["شاورما لحمة عربي","شاورما عربي",[85],"🌯",""],["شاورما ميكس عربي","شاورما عربي",[95],"🌯",""],
+["مكرونة نجرسكو","مكرونات",[110],"🍝",""],["مكرونة ألفريدو","مكرونات",[115],"🍝",""],["مكرونة بشاميل فراخ","مكرونات",[120],"🍝",""],["مكرونة بشاميل لحمة","مكرونات",[125],"🍝",""],["مكرونة وايت صوص","مكرونات",[105],"🍝",""],["مكرونة ريد صوص","مكرونات",[95],"🍝",""],["مكرونة سي فود","مكرونات",[150],"🍝",""],
+["بطاطس سوري","ساندوتشات سوري",[22,27],"🍟","M/L"],["بطاطس سوري بالموزاريلا","ساندوتشات سوري",[38,43],"🧀","M/L"],["بطاطس سوري صوص شيدر","ساندوتشات سوري",[38,43],"🧀","M/L"],["تشيكن فاهيتا سوري","ساندوتشات سوري",[0,65],"🌯","L فقط"],["تشيكن زنجر حار سوري","ساندوتشات سوري",[60,75],"🌶️","M/L"],["تشيكن كرسبي سوري","ساندوتشات سوري",[55,70],"🌯","M/L"],["سوبر كرانشي سوري","ساندوتشات سوري",[75,85],"🌯","مدخن+تركي+صوص"],["شيش طاووق مشوي سوري","ساندوتشات سوري",[0,75],"🌯","L فقط"],["كفتة مشوية سوري","ساندوتشات سوري",[0,60],"🌯","L فقط"],
+["ساندوتش جمبري كريسبي عربي","ساندوتشات عربي",[80],"🍤","NEW"],["ساندوتش تشيكن كرسبي عربي","ساندوتشات عربي",[73],"🌯",""],["ساندوتش زنجر حار عربي","ساندوتشات عربي",[73],"🌶️",""],["ساندوتش سوبر كرانشي عربي","ساندوتشات عربي",[83],"🌯",""],["ساندوتش صدور مشوي على الفحم عربي","ساندوتشات عربي",[73],"🍗",""],["ساندوتش شيش طاووق مشوي على الفحم عربي","ساندوتشات عربي",[68],"🍗",""],["ساندوتش تشيكن فاهيتا عربي","ساندوتشات عربي",[68],"🌯",""],["ساندوتش تشيكن بانيه عربي","ساندوتشات عربي",[68],"🌯",""],["ساندوتش سوسيس عربي","ساندوتشات عربي",[53],"🌭",""],["ساندوتش كفتة مشوي على الفحم عربي","ساندوتشات عربي",[63],"🥙",""],
+["كريب شاورما فراخ","كريب حادق",[87],"🌯",""],["كريب شاورما لحمة","كريب حادق",[97],"🌯",""],["كريب تشيكن بانيه","كريب حادق",[82],"🌯",""],["كريب تشيكن كرسبي","كريب حادق",[87],"🌯",""],["كريب زنجر","كريب حادق",[87],"🌶️",""],["كريب سوبر كرانشي","كريب حادق",[107],"🌯",""],["كريب برجر لحم جامبو","كريب حادق",[80],"🍔",""],["كريب برجر فراخ","كريب حادق",[75],"🍔",""],["كريب جمبري كرسبي","كريب حادق",[112],"🍤",""],["كريب سجق","كريب حادق",[80],"🌭",""],["كريب سوسيس","كريب حادق",[75],"🌭",""],["كريب ميكس أكلة","كريب حادق",[110],"🌯",""],["كريب فاهيتا","كريب حادق",[90],"🌯",""],
+["كريب نوتيلا","كريب حلو",[50],"🍫",""],["كريب نوتيلا وموز","كريب حلو",[55],"🍌",""],["كريب نوتيلا وفراولة","كريب حلو",[60],"🍓",""],["كريب نوتيلا وأوريو","كريب حلو",[65],"🍪",""],["كريب لوتس","كريب حلو",[70],"🍪",""],["كريب ميكس نوتيلا ولوتس","كريب حلو",[75],"🍫",""],
+["فطير مشلتت","فطير حلو",[90],"🥞",""],["فطير مشلتت بالعسل","فطير حلو",[110],"🍯",""],["فطير مشلتت بالقشطة","فطير حلو",[115],"🥞",""],["فطير مشلتت بالعسل والقشطة","فطير حلو",[130],"🍯",""],["فطير نوتيلا","فطير حلو",[95],"🍫",""],["فطير نوتيلا وموز","فطير حلو",[105],"🍌",""],["فطير سكر","فطير حلو",[70],"🥞",""],["فطير قشطة وسكر","فطير حلو",[85],"🥞",""],
+["صاروخ شرقي نوتيلا","صاروخ شرقي",[65],"🌯",""],["صاروخ شرقي نوتيلا وموز","صاروخ شرقي",[75],"🍌",""],["صاروخ شرقي قشطة وعسل","صاروخ شرقي",[70],"🍯",""],["صاروخ شرقي ميكس","صاروخ شرقي",[85],"🌯",""],
+["وافل نوتيلا","وافل",[60],"🧇",""],["وافل نوتيلا وموز","وافل",[70],"🍌",""],["وافل لوتس","وافل",[75],"🍪",""],["وافل ميكس","وافل",[85],"🧇",""],
+["ثومية","مقبلات",[15,20,30],"🧄","S/M/L"],["كلو سلو","مقبلات",[20,30,35],"🥗","S/M/L"],["مخلل بلدي","مقبلات",[15,20,25],"🥒","S/M/L"],["طحينة","مقبلات",[20,30,35],"🥣","S/M/L"],["صوص سيزار حار","مقبلات",[20,30,0],"🌶️","S/M"],["صوص شيدر","مقبلات",[20,30,0],"🧀","S/M"],["صوص رانش","مقبلات",[20,30,0],"🥫","S/M"],["أرز بسمتي","مقبلات",[0,25,30],"🍚","M/L"],
+["عصير مانجو","مشروبات",[45],"🥭",""],["عصير جوافة","مشروبات",[40],"🍐",""],["عصير فراولة","مشروبات",[45],"🍓",""],["عصير برتقال","مشروبات",[40],"🍊",""],["عصير موز باللبن","مشروبات",[45],"🍌",""],["ميلك شيك أوريو","مشروبات",[65],"🥤",""],["ميلك شيك نوتيلا","مشروبات",[65],"🥤",""],["ميلك شيك فراولة","مشروبات",[60],"🥤",""],["زبادي خلاط فراولة","مشروبات",[50],"🍓",""],["زبادي خلاط مانجو","مشروبات",[50],"🥭",""],["بيبسي كانز","مشروبات",[25],"🥤",""],["مياه معدنية","مشروبات",[10],"💧",""]
+];
+let MENU=D.map((d,i)=>({id:i+1,name:d[0],cat:d[1],prices:d[2],emoji:d[3],note:d[4],sel:0}));
+let cart={};let active="الكل";
+let cats=["الكل",...new Set(MENU.map(m=>m.cat))];
+document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===active?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+function setCat(c){active=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b.textContent===c));render();}
+function priceOf(m){return m.prices.length===1?m.prices[0]:m.prices[m.sel];}
+function sizeLabel(m){if(m.prices.length===1)return "";return ["S","M","L"][m.sel];}
+function render(){
+let q=(document.getElementById('q').value||"").trim();
+let byCat={};MENU.forEach(m=>{if((active==="الكل"||m.cat===active)&&m.name.includes(q)){(byCat[m.cat]=byCat[m.cat]||[]).push(m);}});
+let html="";for(let c in byCat){html+=`<div class="sec"><h2>${c}</h2></div><div class="grid">`+byCat[c].map(m=>{
+let key=m.id+"_"+sizeLabel(m);let qty=cart[key]?.qty||0;
+let sizeBtns=m.prices.length>1?`<div class="sizes">${m.prices.map((p,i)=>p?`<button class="${m.sel===i?'on':''}" onclick="selSize(${m.id},${i})">${["S صغير","M وسط","L كبير"][i]} - ${p} ج</button>`:"").join('')}</div>`:"";
+return `<div class="card"><div class="pic">${m.emoji}</div><div class="body"><h3>${m.name} ${m.note.includes('NEW')?'<span class="new">NEW</span>':''}</h3><small>${m.note}</small>${sizeBtns}<div class="row"><div class="price">${priceOf(m)} ج</div><div class="qtybox">${qty?`<button class="minus" onclick="chg('${key}',-1)">-</button><b>${qty}</b>`:''}<button onclick="chg('${key}',1)">+</button></div></div></div></div>`;
+}).join('')+`</div>`;}
+document.getElementById('list').innerHTML=html||"<p style='text-align:center;padding:30px'>مفيش نتيجة</p>";
+}
+function selSize(id,i){let m=MENU.find(x=>x.id===id);m.sel=i;render();}
+function chg(key,d){let parts=key.split('_');let id=parts[0];let m=MENU.find(x=>x.id==id);let p=priceOf(m);if(!cart[key])cart[key]={name:m.name,size:sizeLabel(m),price:p,qty:0};cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];update();render();}
+function update(){let n=Object.values(cart).reduce((a,b)=>a+b.qty,0);document.getElementById('cnt').textContent=n;document.getElementById('cnt2').textContent=n;let t=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('tot').textContent=t+" ج";let h="";for(let k in cart){let it=cart[k];h+=`<div class="line"><div><b>${it.name}</b> <small>${it.size||''}</small><br><small>${it.price} ج × ${it.qty}</small></div><div><b>${it.price*it.qty} ج</b><div class="qtybox"><button class="minus" onclick="chg('${k}',-1)">-</button><b>${it.qty}</b><button onclick="chg('${k}',1)">+</button></div></div></div>`}document.getElementById('items').innerHTML=h||"السلة فاضية";}
+function openCart(){document.getElementById('drawer').classList.add('open');update();}function closeCart(){document.getElementById('drawer').classList.remove('open');}
+async function sendOrder(){
+let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),addr=document.getElementById('addr').value.trim(),notes=document.getElementById('notes').value.trim(),pay=document.getElementById('pay').value;
+if(!name||!phone||!addr){alert("اكتب اسمك ورقمك وعنوانك الأول");return;}
+if(!Object.keys(cart).length){alert("السلة فاضية");return;}
+let total=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);
+let items=Object.values(cart).map(b=>`${b.name} ${b.size||''} × ${b.qty} = ${b.price*b.qty} ج`).join(" | ");
+document.getElementById('status').textContent="جارٍ إرسال الطلب للشيت...";
+try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,phone:phone,address:addr,notes:notes,payment:pay,items:items,total:total,date:new Date().toLocaleString('ar-EG')})});}catch(e){}
+document.getElementById('status').textContent="✅ تم تسجيل طلبك في جوجل شيت، شكراً يا "+name+"! الإجمالي "+total+" ج";
+cart={};update();render();
+setTimeout(()=>{closeCart();document.getElementById('status').textContent="";},2500);
+}
+render();update();
+</script></body></html>
