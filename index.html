@@ -2,18 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مطعم أكلة | Akla - Different Taste</title>
+<title>مطعم أكلة | Akla</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Cairo',sans-serif}body{margin:0;background:#FFF7EF;color:#222}
 .top{background:#4A2200;color:#fff;padding:8px;text-align:center;font-size:13px;font-weight:700}
 header{background:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.logo{font-size:32px;font-weight:900;line-height:.9;color:#F5820B}.logo small{display:block;font-size:12px;color:#4A2200;letter-spacing:1px}
+.logo{font-size:32px;font-weight:900;line-height:.9;color:#F5820B}.logo small{display:block;font-size:12px;color:#4A2200}
 .cartBtn{background:#F5820B;color:#fff;border:0;padding:11px 18px;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer}
-.hero{background:#4A2200;color:#fff;text-align:center;padding:0 0 18px}
-.hero img{width:100%;height:220px;object-fit:cover;display:block}
-.hero h1{font-size:48px;margin:8px 0 0;color:#FF9B2E}.hero h1 b{color:#fff}
-.hero p{margin:4px 0}.nums{font-size:22px;font-weight:900;direction:ltr}.nums a{color:#FFC06A;text-decoration:none}
+.hero{background:#4A2200;color:#fff;text-align:center;padding:0 0 18px}.hero img{width:100%;height:220px;object-fit:cover}
+.hero h1{font-size:48px;margin:8px 0 0;color:#FF9B2E}.hero h1 b{color:#fff}.nums{font-size:22px;font-weight:900;direction:ltr}.nums a{color:#FFC06A;text-decoration:none}
 .badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}.badges span{background:#fff;color:#4A2200;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
 .sticky{position:sticky;top:58px;background:#FFF7EF;padding:10px 12px;z-index:15}
 .search input{width:100%;padding:13px;border:2px solid #F0D9BE;border-radius:14px;font-size:16px;outline:none}
@@ -23,103 +21,118 @@ header{background:#fff;padding:10px 14px;display:flex;justify-content:space-betw
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);display:flex;flex-direction:column}
 .pic{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;background:#FFE9CF}
 .body{padding:11px}.body h3{margin:0;font-size:15px;line-height:1.4;min-height:42px}.body small{color:#888}
-.sizes{display:flex;gap:5px;margin:8px 0}.sizes button{flex:1;border:1px solid #F0D9BE;background:#FFF7EF;border-radius:9px;padding:6px 2px;font-size:12px;font-weight:800;cursor:pointer}.sizes button.on{background:#F5820B;color:#fff;border-color:#F5820B}
-.row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:900;color:#4A2200;font-size:18px}
-.qtybox{display:flex;align-items:center;gap:6px}.qtybox button{width:32px;height:32px;border-radius:50%;border:0;background:#F5820B;color:#fff;font-size:20px;font-weight:900;cursor:pointer}.qtybox button.minus{background:#eee;color:#333}
+.addBtn{background:#F5820B;color:#fff;border:0;width:100%;padding:11px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}
+.qtybox{display:flex;align-items:center;justify-content:space-between;background:#FFF0DD;border-radius:12px;padding:4px;margin-top:8px}.qtybox button{width:36px;height:36px;border-radius:50%;border:0;background:#F5820B;color:#fff;font-size:22px;font-weight:900;cursor:pointer}.qtybox button.minus{background:#eee;color:#333}.qtybox b{font-size:18px}
+.sizes{display:flex;gap:5px;margin:8px 0}.sizes button{flex:1;border:1px solid #F0D9BE;background:#FFF7EF;border-radius:9px;padding:6px 2px;font-size:12px;font-weight:800;cursor:pointer}.sizes button.on{background:#F5820B;color:#fff}
+.price{font-weight:900;color:#4A2200;font-size:19px;text-align:center;margin-top:6px}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30}.drawer.open{display:block}
 .panel{position:absolute;left:0;top:0;bottom:0;width:min(430px,94%);background:#fff;padding:16px;overflow:auto}
 .line{border-bottom:1px dashed #eee;padding:9px 0;display:flex;justify-content:space-between;gap:8px}
 input,textarea,select{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
 .send{background:#18A24B;color:#fff;border:0;width:100%;padding:15px;border-radius:14px;font-weight:900;font-size:18px;cursor:pointer}
 .foot{background:#4A2200;color:#fff;text-align:center;padding:22px 14px}.foot a{color:#FFC06A;font-weight:900;text-decoration:none}.foot .big{font-size:22px;direction:ltr}
-.float{position:fixed;bottom:16px;left:16px;right:16px;background:#4A2200;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:900;font-size:17px;z-index:25;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer}
+.float{position:fixed;bottom:16px;left:16px;right:16px;background:#4A2200;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:900;font-size:17px;z-index:25;cursor:pointer}
 .new{background:#E60000;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px}
+.success{display:none;background:#E8FFF0;border:2px solid #18A24B;border-radius:16px;padding:20px;text-align:center;margin:10px 0}.success b{font-size:22px;color:#0E7A34}
+.adminBtn{background:none;border:0;color:#FFC06A;cursor:pointer;text-decoration:underline}
+.adminRow{display:flex;gap:6px;align-items:center;border-bottom:1px solid #eee;padding:6px 0}.adminRow input{margin:0}
 </style></head>
 <body>
 <div class="top">التوصيل: الشارع الجديد أمام حي شرق شبرا الخيمة 📍</div>
 <header><div class="logo">مطعم<br>أكلة<small>DIFFERENT TASTE ★★★</small></div><button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="cnt">0</span>)</button></header>
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80" alt="أكلة">
-<h1>مطعم <b>أكلة</b></h1><p>طعم مختلف 😋 | برجر - بيتزا - شاورما - كريب - فطير - حواوشي</p>
-<div class="nums"><a href="tel:01060096197">01060096197</a> • <a href="tel:01145171774">01145171774</a> • <a href="tel:01288464865">01288464865</a></div>
-<div class="badges"><span>🚚 توصيل سريع</span><span>🔥 طازة</span><span>💳 كاش</span></div>
-</div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80"><h1>مطعم <b>أكلة</b></h1><p>طعم مختلف 😋 | برجر - بيتزا - شاورما - كريب - فطير - حواوشي</p><div class="nums"><a href="tel:01060096197">01060096197</a> • <a href="tel:01145171774">01145171774</a> • <a href="tel:01288464865">01288464865</a></div><div class="badges"><span>🚚 توصيل سريع</span><span>🔥 طازة</span></div></div>
 <div class="sticky"><div class="search"><input id="q" placeholder="دوّر... برجر، بيتزا، شاورما، كريب، فطير" oninput="render()"></div><div class="cats" id="cats"></div></div>
 <div id="list"></div>
-<div class="foot"><div class="big">01060096197 - 01145171774 - 01288464865</div><p>الشارع الجديد أمام حي شرق شبرا الخيمة<br><a href="https://facebook.com/aklaheg">فيسبوك: aklaheg</a></p><p>© مطعم أكلة - Different Taste</p></div>
+<div class="foot"><div class="big">01060096197 - 01145171774 - 01288464865</div><p>الشارع الجديد أمام حي شرق شبرا الخيمة<br><a href="https://facebook.com/aklaheg">فيسبوك: aklaheg</a></p><p><button class="adminBtn" onclick="openAdmin()">دخول المدير ⚙️</button></p><p>© مطعم أكلة</p></div>
 <button class="float" onclick="openCart()">عرض السلة والطلب 🛒 - <span id="cnt2">0</span> صنف</button>
+
 <div class="drawer" id="drawer"><div class="panel">
 <h2>سلة الطلبات 🛒 <button style="float:left;border:0;background:#eee;padding:6px 12px;border-radius:999px" onclick="closeCart()">✕</button></h2>
-<div id="items"></div>
-<div style="display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:12px 0"><span>الإجمالي</span><span id="tot">0 ج</span></div>
+<div id="successBox" class="success"><div style="font-size:55px">✅</div><b>طلبك وصل بنجاح</b><p>شكراً لطلبك من أكلة، هنكلمك للتأكيد</p></div>
+<div id="cartWrap"><div id="items"></div><div style="display:flex;justify-content:space-between;font-weight:900;font-size:20px;margin:12px 0"><span>الإجمالي</span><span id="tot">0 ج</span></div>
 <input id="name" placeholder="اسمك *"><input id="phone" placeholder="رقم موبايلك *"><input id="addr" placeholder="عنوانك بالتفصيل *">
-<select id="pay"><option>الدفع عند الاستلام - كاش</option><option>فودافون كاش</option></select>
-<textarea id="notes" placeholder="تعديل على الطلب؟ مثلا: بدون بصل، سبايسي زيادة، صوص زيادة..."></textarea>
-<button class="send" onclick="sendOrder()">تأكيد الطلب ✅ هيتسجل في جوجل شيت</button>
-<p id="status" style="text-align:center;font-weight:800"></p>
+<textarea id="notes" placeholder="تعديل على الطلب؟ مثلا: بدون بصل، سبايسي زيادة..."></textarea>
+<button class="send" onclick="sendOrder()">تأكيد الطلب</button></div>
 </div></div>
+
+<div class="drawer" id="adminDrawer"><div class="panel">
+<h2>لوحة المدير ⚙️ <button style="float:left;border:0;background:#eee;padding:6px 12px;border-radius:999px" onclick="closeAdmin()">✕</button></h2>
+<div id="loginBox"><p>اكتب باسورد المدير:</p><input type="password" id="adminPass" placeholder="باسورد المدير"><button class="send" onclick="checkAdmin()">دخول</button><p id="loginMsg" style="color:red;text-align:center"></p></div>
+<div id="adminBox" style="display:none">
+<h3>إضافة صنف جديد</h3>
+<input id="aName" placeholder="اسم الصنف"><input id="aCat" placeholder="القسم"><input id="aPrice" type="number" placeholder="السعر"><input id="aEmoji" placeholder="إيموجي 🍔">
+<button class="send" onclick="adminAdd()">إضافة الصنف +</button>
+<h3>تعديل الأصناف</h3><div id="adminList"></div>
+<button class="send" style="background:#4A2200" onclick="saveToSheet()">حفظ كل التعديلات في الشيت 💾</button>
+</div>
+</div></div>
+
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbw75FUhBSCCIhJ_dVJYr0v7JEFwNrLGc80CJ-_ff4afMlSlZmHsYG_WOjp8_0WlNYJquw/exec";
-const D=[
+const SHEET_URL="https://script.google.com/macros/s/AKfycbx6kzusBLkTqL4FTp7r3yusF1u362HMbU9XBBTEum58zHngaOf9L6ewnL330dpEIjbW6g/exec";
+const ADMIN_PASSWORD="Akla#2026$Shubra-Boss_97";
+let failCount=0, lockUntil=0;
+const DEFAULT_D=[
 ["تشيكن برجر","برجر فراخ",[75],"🍔",""],["تشيكن كرانشي","برجر فراخ",[75],"🍔",""],["تشيكن برجر كرسبي","برجر فراخ",[80],"🍔",""],["تشيكن برجر دبل","برجر فراخ",[90],"🍔",""],["زنجر","برجر فراخ",[85],"🌶️",""],["زنجر دبل","برجر فراخ",[105],"🌶️",""],["زنجر كرسبي","برجر فراخ",[90],"🍔",""],["زنجر كرسبي دبل","برجر فراخ",[110],"🍔",""],
-["برجر لحم","برجر لحم",[75],"🍔",""],["برجر لحم دبل","برجر لحم",[95],"🍔",""],["برجر لحم كرسبي","برجر لحم",[80],"🍔",""],["برجر لحم دبل كرسبي","برجر لحم",[110],"🍔",""],["برجر لحم ميكس جبنة","برجر لحم",[90],"🧀",""],["برجر لحم دبل ميكس جبنة","برجر لحم",[120],"🧀",""],["بيف برجر","برجر لحم",[85],"🥩",""],["بيف برجر دبل","برجر لحم",[110],"🥩",""],["بيف برجر كرسبي","برجر لحم",[90],"🥩",""],["بيف برجر دبل كرسبي","برجر لحم",[120],"🥩",""],
-["إضافة جبنة","إضافات برجر",[10],"🧀",""],["إضافة صوص","إضافات برجر",[10],"🥫",""],["إضافة بيض","إضافات برجر",[15],"🥚",""],["إضافة مشروم","إضافات برجر",[15],"🍄",""],
-["فتة شاورما فراخ","فتات",[135],"🍚",""],["فتة شاورما لحمة","فتات",[155],"🍚",""],["فتة فراخ بانيه","فتات",[125],"🍚",""],["فتة فراخ كرسبي","فتات",[135],"🍚",""],["فتة كفتة","فتات",[135],"🍚",""],["فتة شيش طاووق","فتات",[145],"🍚",""],["فتة جمبري","فتات",[165],"🍤",""],["فتة سجق","فتات",[135],"🍚",""],["فتة شاورما ميكس","فتات",[150],"🍚",""],
-["بيتزا فراخ","بيتزا إيطالي",[90,130,155],"🍕",""],["تشيكن هالابينو","بيتزا إيطالي",[95,135,160],"🍕","NEW"],["تشيكن باربكيو","بيتزا إيطالي",[105,145,170],"🍕","NEW"],["تشيكن رانش","بيتزا إيطالي",[105,140,165],"🍕","NEW"],["سوبر كرانشي","بيتزا إيطالي",[105,145,170],"🍕","NEW"],["زنجر حار","بيتزا إيطالي",[90,130,155],"🌶️",""],["كرسبي","بيتزا إيطالي",[90,130,155],"🍕",""],
-["لحمة مفرومة","بيتزا إيطالي",[90,125,150],"🍕",""],["سجق اسكندراني","بيتزا إيطالي",[80,110,125],"🍕","NEW"],["سجق بلدي","بيتزا إيطالي",[90,125,150],"🍕",""],["سجق بلدي وكيري","بيتزا إيطالي",[95,130,160],"🍕","NEW"],["بسطرمة","بيتزا إيطالي",[90,130,155],"🍕",""],["بسطرمة وكيري","بيتزا إيطالي",[95,135,165],"🍕",""],["سوسيس","بيتزا إيطالي",[80,115,135],"🍕",""],["بيبروني","بيتزا إيطالي",[80,115,135],"🍕","NEW"],
-["تونة قطع","بيتزا إيطالي",[0,150,180],"🐟","M/L فقط"],["جمبري","بيتزا إيطالي",[0,160,190],"🍤","M/L فقط"],["سي فود","بيتزا إيطالي",[0,175,200],"🦐","M/L فقط"],
-["جبنة رومي","بيتزا إيطالي",[70,90,115],"🧀",""],["تشيكن لافر","بيتزا إيطالي",[90,125,150],"🍕","موزاريلا+رومي+شيدر"],
-["خضروات","بيتزا إيطالي",[60,95,120],"🥦",""],["مشروم","بيتزا إيطالي",[65,105,130],"🍄",""],
-["ميكس لحوم","بيتزا إيطالي",[0,150,175],"🍕","سجق+لحمة مفرومة NEW"],["ميكس فراخ","بيتزا إيطالي",[0,150,175],"🍕","NEW"],["أكلة تشيكن لافر","بيتزا إيطالي",[0,145,170],"🍕","موزاريلا+رومي+شيدر+فراخ"],["سوبر سوبريم","بيتزا إيطالي",[0,145,170],"🍕","برجر+سوسيس+رومى"],["ميكس مدخن","بيتزا إيطالي",[0,140,165],"🍕","برجر+شيدر+مدخن"],["ميكس أكلة","بيتزا إيطالي",[0,150,175],"🍕","زنجر+شيدر+رومي+كيري"],["ميكس بيف","بيتزا إيطالي",[0,135,160],"🍕","برجر لحم+مشروم+بيف"],
-["بيتزا فراخ فطير","فطير بيتزا",[80,120,145],"🍕",""],["تشيكن هالابينو فطير","فطير بيتزا",[85,125,150],"🍕",""],["تشيكن باربكيو فطير","فطير بيتزا",[95,135,160],"🍕",""],["تشيكن رانش فطير","فطير بيتزا",[95,130,155],"🍕",""],["سوبر كرانشي فطير","فطير بيتزا",[95,135,160],"🍕",""],
-["تورتة بيتزا فراخ","تورتة بيتزا",[180],"🎂",""],["تورتة بيتزا ميكس","تورتة بيتزا",[220],"🎂",""],["تورتة بيتزا لحوم","تورتة بيتزا",[240],"🎂",""],
-["بيتزا برجر لحم","بيتزا برجر",[165],"🍔",""],["بيتزا برجر فراخ","بيتزا برجر",[150],"🍔",""],["بيتزا برجر ميكس","بيتزا برجر",[185],"🍔",""],
-["حواوشي بلدي","حواوشي",[65],"🥙",""],["حواوشي بلدي دبل","حواوشي",[85],"🥙",""],["حواوشي إيطالي","حواوشي",[75],"🥙",""],["حواوشي إيطالي دبل","حواوشي",[95],"🥙",""],["حواوشي سجق","حواوشي",[80],"🥙",""],["حواوشي بسطرمة","حواوشي",[90],"🥙",""],["حواوشي ميكس","حواوشي",[95],"🥙",""],["صاروخ حواوشي","حواوشي",[110],"🌯",""],
-["شاورما فراخ سوري","شاورما سوري",[60,75],"🌯","M/L"],["شاورما لحمة سوري","شاورما سوري",[70,85],"🌯","M/L"],["شاورما ميكس سوري","شاورما سوري",[80,95],"🌯","M/L"],["فتة شاورما فراخ سوري","شاورما سوري",[120],"🍚",""],["فتة شاورما لحمة سوري","شاورما سوري",[140],"🍚",""],
-["شاورما فراخ عربي","شاورما عربي",[75],"🌯",""],["شاورما لحمة عربي","شاورما عربي",[85],"🌯",""],["شاورما ميكس عربي","شاورما عربي",[95],"🌯",""],
-["مكرونة نجرسكو","مكرونات",[110],"🍝",""],["مكرونة ألفريدو","مكرونات",[115],"🍝",""],["مكرونة بشاميل فراخ","مكرونات",[120],"🍝",""],["مكرونة بشاميل لحمة","مكرونات",[125],"🍝",""],["مكرونة وايت صوص","مكرونات",[105],"🍝",""],["مكرونة ريد صوص","مكرونات",[95],"🍝",""],["مكرونة سي فود","مكرونات",[150],"🍝",""],
-["بطاطس سوري","ساندوتشات سوري",[22,27],"🍟","M/L"],["بطاطس سوري بالموزاريلا","ساندوتشات سوري",[38,43],"🧀","M/L"],["بطاطس سوري صوص شيدر","ساندوتشات سوري",[38,43],"🧀","M/L"],["تشيكن فاهيتا سوري","ساندوتشات سوري",[0,65],"🌯","L فقط"],["تشيكن زنجر حار سوري","ساندوتشات سوري",[60,75],"🌶️","M/L"],["تشيكن كرسبي سوري","ساندوتشات سوري",[55,70],"🌯","M/L"],["سوبر كرانشي سوري","ساندوتشات سوري",[75,85],"🌯","مدخن+تركي+صوص"],["شيش طاووق مشوي سوري","ساندوتشات سوري",[0,75],"🌯","L فقط"],["كفتة مشوية سوري","ساندوتشات سوري",[0,60],"🌯","L فقط"],
-["ساندوتش جمبري كريسبي عربي","ساندوتشات عربي",[80],"🍤","NEW"],["ساندوتش تشيكن كرسبي عربي","ساندوتشات عربي",[73],"🌯",""],["ساندوتش زنجر حار عربي","ساندوتشات عربي",[73],"🌶️",""],["ساندوتش سوبر كرانشي عربي","ساندوتشات عربي",[83],"🌯",""],["ساندوتش صدور مشوي على الفحم عربي","ساندوتشات عربي",[73],"🍗",""],["ساندوتش شيش طاووق مشوي على الفحم عربي","ساندوتشات عربي",[68],"🍗",""],["ساندوتش تشيكن فاهيتا عربي","ساندوتشات عربي",[68],"🌯",""],["ساندوتش تشيكن بانيه عربي","ساندوتشات عربي",[68],"🌯",""],["ساندوتش سوسيس عربي","ساندوتشات عربي",[53],"🌭",""],["ساندوتش كفتة مشوي على الفحم عربي","ساندوتشات عربي",[63],"🥙",""],
-["كريب شاورما فراخ","كريب حادق",[87],"🌯",""],["كريب شاورما لحمة","كريب حادق",[97],"🌯",""],["كريب تشيكن بانيه","كريب حادق",[82],"🌯",""],["كريب تشيكن كرسبي","كريب حادق",[87],"🌯",""],["كريب زنجر","كريب حادق",[87],"🌶️",""],["كريب سوبر كرانشي","كريب حادق",[107],"🌯",""],["كريب برجر لحم جامبو","كريب حادق",[80],"🍔",""],["كريب برجر فراخ","كريب حادق",[75],"🍔",""],["كريب جمبري كرسبي","كريب حادق",[112],"🍤",""],["كريب سجق","كريب حادق",[80],"🌭",""],["كريب سوسيس","كريب حادق",[75],"🌭",""],["كريب ميكس أكلة","كريب حادق",[110],"🌯",""],["كريب فاهيتا","كريب حادق",[90],"🌯",""],
-["كريب نوتيلا","كريب حلو",[50],"🍫",""],["كريب نوتيلا وموز","كريب حلو",[55],"🍌",""],["كريب نوتيلا وفراولة","كريب حلو",[60],"🍓",""],["كريب نوتيلا وأوريو","كريب حلو",[65],"🍪",""],["كريب لوتس","كريب حلو",[70],"🍪",""],["كريب ميكس نوتيلا ولوتس","كريب حلو",[75],"🍫",""],
-["فطير مشلتت","فطير حلو",[90],"🥞",""],["فطير مشلتت بالعسل","فطير حلو",[110],"🍯",""],["فطير مشلتت بالقشطة","فطير حلو",[115],"🥞",""],["فطير مشلتت بالعسل والقشطة","فطير حلو",[130],"🍯",""],["فطير نوتيلا","فطير حلو",[95],"🍫",""],["فطير نوتيلا وموز","فطير حلو",[105],"🍌",""],["فطير سكر","فطير حلو",[70],"🥞",""],["فطير قشطة وسكر","فطير حلو",[85],"🥞",""],
-["صاروخ شرقي نوتيلا","صاروخ شرقي",[65],"🌯",""],["صاروخ شرقي نوتيلا وموز","صاروخ شرقي",[75],"🍌",""],["صاروخ شرقي قشطة وعسل","صاروخ شرقي",[70],"🍯",""],["صاروخ شرقي ميكس","صاروخ شرقي",[85],"🌯",""],
-["وافل نوتيلا","وافل",[60],"🧇",""],["وافل نوتيلا وموز","وافل",[70],"🍌",""],["وافل لوتس","وافل",[75],"🍪",""],["وافل ميكس","وافل",[85],"🧇",""],
-["ثومية","مقبلات",[15,20,30],"🧄","S/M/L"],["كلو سلو","مقبلات",[20,30,35],"🥗","S/M/L"],["مخلل بلدي","مقبلات",[15,20,25],"🥒","S/M/L"],["طحينة","مقبلات",[20,30,35],"🥣","S/M/L"],["صوص سيزار حار","مقبلات",[20,30,0],"🌶️","S/M"],["صوص شيدر","مقبلات",[20,30,0],"🧀","S/M"],["صوص رانش","مقبلات",[20,30,0],"🥫","S/M"],["أرز بسمتي","مقبلات",[0,25,30],"🍚","M/L"],
-["عصير مانجو","مشروبات",[45],"🥭",""],["عصير جوافة","مشروبات",[40],"🍐",""],["عصير فراولة","مشروبات",[45],"🍓",""],["عصير برتقال","مشروبات",[40],"🍊",""],["عصير موز باللبن","مشروبات",[45],"🍌",""],["ميلك شيك أوريو","مشروبات",[65],"🥤",""],["ميلك شيك نوتيلا","مشروبات",[65],"🥤",""],["ميلك شيك فراولة","مشروبات",[60],"🥤",""],["زبادي خلاط فراولة","مشروبات",[50],"🍓",""],["زبادي خلاط مانجو","مشروبات",[50],"🥭",""],["بيبسي كانز","مشروبات",[25],"🥤",""],["مياه معدنية","مشروبات",[10],"💧",""]
+["برجر لحم","برجر لحم",[75],"🍔",""],["برجر لحم دبل","برجر لحم",[95],"🍔",""],["برجر لحم كرسبي","برجر لحم",[80],"🍔",""],["برجر لحم دبل كرسبي","برجر لحم",[110],"🍔",""],["برجر لحم ميكس جبنة","برجر لحم",[90],"🧀",""],["برجر لحم دبل ميكس جبنة","برجر لحم",[120],"🧀",""],["بيف برجر","برجر لحم",[85],"🥩",""],["بيف برجر دبل","برجر لحم",[110],"🥩",""],
+["إضافة جبنة","إضافات برجر",[10],"🧀",""],["إضافة صوص","إضافات برجر",[10],"🥫",""],["إضافة بيض","إضافات برجر",[15],"🥚",""],
+["فتة شاورما فراخ","فتات",[135],"🍚",""],["فتة شاورما لحمة","فتات",[155],"🍚",""],["فتة فراخ بانيه","فتات",[125],"🍚",""],["فتة كفتة","فتات",[135],"🍚",""],["فتة شيش طاووق","فتات",[145],"🍚",""],["فتة جمبري","فتات",[165],"🍤",""],
+["بيتزا فراخ","بيتزا إيطالي",[90,130,155],"🍕",""],["تشيكن هالابينو","بيتزا إيطالي",[95,135,160],"🍕","NEW"],["تشيكن باربكيو","بيتزا إيطالي",[105,145,170],"🍕","NEW"],["تشيكن رانش","بيتزا إيطالي",[105,140,165],"🍕","NEW"],["زنجر حار","بيتزا إيطالي",[90,130,155],"🌶️",""],["لحمة مفرومة","بيتزا إيطالي",[90,125,150],"🍕",""],["سجق بلدي","بيتزا إيطالي",[90,125,150],"🍕",""],["بسطرمة","بيتزا إيطالي",[90,130,155],"🍕",""],["تونة قطع","بيتزا إيطالي",[0,150,180],"🐟","M/L"],["جمبري","بيتزا إيطالي",[0,160,190],"🍤","M/L"],["جبنة رومي","بيتزا إيطالي",[70,90,115],"🧀",""],["ميكس أكلة","بيتزا إيطالي",[0,150,175],"🍕","NEW"],
+["بيتزا فراخ فطير","فطير بيتزا",[80,120,145],"🍕",""],["تورتة بيتزا فراخ","تورتة بيتزا",[180],"🎂",""],["بيتزا برجر لحم","بيتزا برجر",[165],"🍔",""],["بيتزا برجر فراخ","بيتزا برجر",[150],"🍔",""],
+["حواوشي بلدي","حواوشي",[65],"🥙",""],["حواوشي إيطالي","حواوشي",[75],"🥙",""],["حواوشي سجق","حواوشي",[80],"🥙",""],
+["شاورما فراخ سوري","شاورما سوري",[60,75],"🌯","M/L"],["شاورما لحمة سوري","شاورما سوري",[70,85],"🌯","M/L"],["شاورما ميكس سوري","شاورما سوري",[80,95],"🌯","M/L"],
+["مكرونة نجرسكو","مكرونات",[110],"🍝",""],["مكرونة ألفريدو","مكرونات",[115],"🍝",""],["مكرونة بشاميل فراخ","مكرونات",[120],"🍝",""],
+["بطاطس سوري","ساندوتشات سوري",[22,27],"🍟","M/L"],["تشيكن كرسبي سوري","ساندوتشات سوري",[55,70],"🌯","M/L"],
+["ساندوتش جمبري كريسبي عربي","ساندوتشات عربي",[80],"🍤","NEW"],["ساندوتش تشيكن كرسبي عربي","ساندوتشات عربي",[73],"🌯",""],
+["كريب شاورما فراخ","كريب حادق",[87],"🌯",""],["كريب زنجر","كريب حادق",[87],"🌶️",""],["كريب سوبر كرانشي","كريب حادق",[107],"🌯",""],["كريب جمبري كرسبي","كريب حادق",[112],"🍤",""],
+["كريب نوتيلا","كريب حلو",[50],"🍫",""],["كريب نوتيلا وموز","كريب حلو",[55],"🍌",""],["كريب لوتس","كريب حلو",[70],"🍪",""],
+["فطير مشلتت","فطير حلو",[90],"🥞",""],["فطير مشلتت بالعسل","فطير حلو",[110],"🍯",""],["فطير نوتيلا","فطير حلو",[95],"🍫",""],
+["صاروخ شرقي نوتيلا","صاروخ شرقي",[65],"🌯",""],["صاروخ شرقي قشطة وعسل","صاروخ شرقي",[70],"🍯",""],
+["وافل نوتيلا","وافل",[60],"🧇",""],["وافل لوتس","وافل",[75],"🍪",""],
+["ثومية","مقبلات",[15,20,30],"🧄","S/M/L"],["كلو سلو","مقبلات",[20,30,35],"🥗","S/M/L"],["مخلل بلدي","مقبلات",[15,20,25],"🥒","S/M/L"],
+["عصير مانجو","مشروبات",[45],"🥭",""],["عصير جوافة","مشروبات",[40],"🍐",""],["ميلك شيك أوريو","مشروبات",[65],"🥤",""],["بيبسي كانز","مشروبات",[25],"🥤",""],["مياه معدنية","مشروبات",[10],"💧",""]
 ];
-let MENU=D.map((d,i)=>({id:i+1,name:d[0],cat:d[1],prices:d[2],emoji:d[3],note:d[4],sel:0}));
+let MENU=DEFAULT_D.map((d,i)=>({id:i+1,name:d[0],cat:d[1],prices:d[2],emoji:d[3],note:d[4],sel:0}));
 let cart={};let active="الكل";
-let cats=["الكل",...new Set(MENU.map(m=>m.cat))];
-document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===active?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
-function setCat(c){active=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.toggle('on',b.textContent===c));render();}
+fetch(SHEET_URL).then(r=>r.json()).then(data=>{if(data&&data.length){MENU=data.map((d,i)=>({id:i+1,name:d.name,cat:d.cat,prices:[Number(d.price)],emoji:d.emoji,note:"",sel:0}));render();}}).catch(()=>{});
+function buildCats(){let cats=["الكل",...new Set(MENU.map(m=>m.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===active?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');}
+function setCat(c){active=c;render();}
 function priceOf(m){return m.prices.length===1?m.prices[0]:m.prices[m.sel];}
 function sizeLabel(m){if(m.prices.length===1)return "";return ["S","M","L"][m.sel];}
-function render(){
-let q=(document.getElementById('q').value||"").trim();
-let byCat={};MENU.forEach(m=>{if((active==="الكل"||m.cat===active)&&m.name.includes(q)){(byCat[m.cat]=byCat[m.cat]||[]).push(m);}});
-let html="";for(let c in byCat){html+=`<div class="sec"><h2>${c}</h2></div><div class="grid">`+byCat[c].map(m=>{
-let key=m.id+"_"+sizeLabel(m);let qty=cart[key]?.qty||0;
-let sizeBtns=m.prices.length>1?`<div class="sizes">${m.prices.map((p,i)=>p?`<button class="${m.sel===i?'on':''}" onclick="selSize(${m.id},${i})">${["S صغير","M وسط","L كبير"][i]} - ${p} ج</button>`:"").join('')}</div>`:"";
-return `<div class="card"><div class="pic">${m.emoji}</div><div class="body"><h3>${m.name} ${m.note.includes('NEW')?'<span class="new">NEW</span>':''}</h3><small>${m.note}</small>${sizeBtns}<div class="row"><div class="price">${priceOf(m)} ج</div><div class="qtybox">${qty?`<button class="minus" onclick="chg('${key}',-1)">-</button><b>${qty}</b>`:''}<button onclick="chg('${key}',1)">+</button></div></div></div></div>`;
-}).join('')+`</div>`;}
-document.getElementById('list').innerHTML=html||"<p style='text-align:center;padding:30px'>مفيش نتيجة</p>";
-}
+function render(){buildCats();let q=(document.getElementById('q').value||"").trim();let byCat={};MENU.forEach(m=>{if((active==="الكل"||m.cat===active)&&m.name.includes(q)){(byCat[m.cat]=byCat[m.cat]||[]).push(m);}});let html="";for(let c in byCat){html+=`<div class="sec"><h2>${c}</h2></div><div class="grid">`+byCat[c].map(m=>{let key=m.id+"_"+sizeLabel(m);let qty=cart[key]?.qty||0;let sizeBtns=m.prices.length>1?`<div class="sizes">${m.prices.map((p,i)=>p?`<button class="${m.sel===i?'on':''}" onclick="selSize(${m.id},${i})">${["S صغير","M وسط","L كبير"][i]} - ${p} ج</button>`:"").join('')}</div>`:"";
+let btn = qty===0 ? `<button class="addBtn" onclick="chg('${key}',1)">إضافة للسلة +</button>` : `<div class="qtybox"><button class="minus" onclick="chg('${key}',-1)">-</button><b>${qty}</b><button onclick="chg('${key}',1)">+</button></div>`;
+return `<div class="card"><div class="pic">${m.emoji}</div><div class="body"><h3>${m.name} ${m.note.includes('NEW')?'<span class="new">NEW</span>':''}</h3><small>${m.note}</small>${sizeBtns}<div class="price">${priceOf(m)} ج</div>${btn}</div></div>`;}).join('')+`</div>`;}document.getElementById('list').innerHTML=html||"<p style='text-align:center;padding:30px'>مفيش نتيجة</p>";}
 function selSize(id,i){let m=MENU.find(x=>x.id===id);m.sel=i;render();}
-function chg(key,d){let parts=key.split('_');let id=parts[0];let m=MENU.find(x=>x.id==id);let p=priceOf(m);if(!cart[key])cart[key]={name:m.name,size:sizeLabel(m),price:p,qty:0};cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];update();render();}
-function update(){let n=Object.values(cart).reduce((a,b)=>a+b.qty,0);document.getElementById('cnt').textContent=n;document.getElementById('cnt2').textContent=n;let t=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('tot').textContent=t+" ج";let h="";for(let k in cart){let it=cart[k];h+=`<div class="line"><div><b>${it.name}</b> <small>${it.size||''}</small><br><small>${it.price} ج × ${it.qty}</small></div><div><b>${it.price*it.qty} ج</b><div class="qtybox"><button class="minus" onclick="chg('${k}',-1)">-</button><b>${it.qty}</b><button onclick="chg('${k}',1)">+</button></div></div></div>`}document.getElementById('items').innerHTML=h||"السلة فاضية";}
-function openCart(){document.getElementById('drawer').classList.add('open');update();}function closeCart(){document.getElementById('drawer').classList.remove('open');}
-async function sendOrder(){
-let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),addr=document.getElementById('addr').value.trim(),notes=document.getElementById('notes').value.trim(),pay=document.getElementById('pay').value;
+function chg(key,d){let id=key.split('_')[0];let m=MENU.find(x=>x.id==id);let p=priceOf(m);if(!cart[key])cart[key]={name:m.name,size:sizeLabel(m),price:p,qty:0};cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];update();render();}
+function update(){let n=Object.values(cart).reduce((a,b)=>a+b.qty,0);document.getElementById('cnt').textContent=n;document.getElementById('cnt2').textContent=n;let t=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('tot').textContent=t+" ج";let h="";for(let k in cart){let it=cart[k];h+=`<div class="line"><div><b>${it.name}</b> <small>${it.size||''}</small><br><small>${it.price} ج × ${it.qty}</small></div><div><b>${it.price*it.qty} ج</b></div></div>`}document.getElementById('items').innerHTML=h||"السلة فاضية";}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('successBox').style.display='none';document.getElementById('cartWrap').style.display='block';update();}function closeCart(){document.getElementById('drawer').classList.remove('open');}
+function getQueue(){try{return JSON.parse(localStorage.getItem('akla_queue')||'[]')}catch(e){return []}}
+function setQueue(q){localStorage.setItem('akla_queue',JSON.stringify(q))}
+let isSending=false;
+async function processQueue(){if(isSending)return;let q=getQueue();if(!q.length)return;isSending=true;let order=q[0];try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(order)});q.shift();setQueue(q);}catch(e){}isSending=false;if(getQueue().length)setTimeout(processQueue,3000);}
+setInterval(processQueue,5000);
+function sendOrder(){
+let name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),addr=document.getElementById('addr').value.trim(),notes=document.getElementById('notes').value.trim();
 if(!name||!phone||!addr){alert("اكتب اسمك ورقمك وعنوانك الأول");return;}
 if(!Object.keys(cart).length){alert("السلة فاضية");return;}
 let total=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);
 let items=Object.values(cart).map(b=>`${b.name} ${b.size||''} × ${b.qty} = ${b.price*b.qty} ج`).join(" | ");
-document.getElementById('status').textContent="جارٍ إرسال الطلب للشيت...";
-try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,phone:phone,address:addr,notes:notes,payment:pay,items:items,total:total,date:new Date().toLocaleString('ar-EG')})});}catch(e){}
-document.getElementById('status').textContent="✅ تم تسجيل طلبك في جوجل شيت، شكراً يا "+name+"! الإجمالي "+total+" ج";
-cart={};update();render();
-setTimeout(()=>{closeCart();document.getElementById('status').textContent="";},2500);
+let order={name:name,phone:phone,address:addr,notes:notes,items:items,total:total,date:new Date().toLocaleString('ar-EG'),id:Date.now()};
+let q=getQueue();q.push(order);setQueue(q);processQueue();
+document.getElementById('cartWrap').style.display='none';document.getElementById('successBox').style.display='block';
+cart={};update();render();setTimeout(()=>{closeCart();},3000);
 }
-render();update();
+function openAdmin(){document.getElementById('adminDrawer').classList.add('open');document.getElementById('loginBox').style.display='block';document.getElementById('adminBox').style.display='none';}
+function closeAdmin(){document.getElementById('adminDrawer').classList.remove('open');}
+function checkAdmin(){
+if(Date.now()<lockUntil){document.getElementById('loginMsg').textContent="اتقفل 5 دقايق عشان محاولات غلط كتير";return;}
+let v=document.getElementById('adminPass').value;
+if(v===ADMIN_PASSWORD){failCount=0;document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';renderAdmin();}
+else{failCount++;if(failCount>=3){lockUntil=Date.now()+5*60*1000;document.getElementById('loginMsg').textContent="محاولات غلط كتير، اتقفل 5 دقايق";}else{document.getElementById('loginMsg').textContent="الباسورد غلط - فاضل "+(3-failCount)+" محاولات";}}
+}
+function renderAdmin(){document.getElementById('adminList').innerHTML=MENU.map(m=>`<div class="adminRow"><span style="flex:1">${m.emoji} ${m.name}</span><input type="number" value="${m.prices[0]}" id="p_${m.id}" style="width:80px"><button onclick="adminSave(${m.id})" style="background:#18A24B;color:#fff;border:0;padding:8px 10px;border-radius:8px">حفظ</button><button onclick="adminDel(${m.id})" style="background:#E60000;color:#fff;border:0;padding:8px 10px;border-radius:8px">مسح</button></div>`).join('');}
+function adminSave(id){let m=MENU.find(x=>x.id===id);let v=parseInt(document.getElementById('p_'+id).value);if(!v)return;m.prices=[v];render();renderAdmin();}
+function adminDel(id){if(!confirm("متأكد تمسح الصنف ده؟"))return;MENU=MENU.filter(x=>x.id!==id);render();renderAdmin();}
+function adminAdd(){let n=document.getElementById('aName').value.trim(),c=document.getElementById('aCat').value.trim()||"جديد",p=parseInt(document.getElementById('aPrice').value),e=document.getElementById('aEmoji').value.trim()||"🍽️";if(!n||!p){alert("اكتب الاسم والسعر");return;}MENU.push({id:Date.now(),name:n,cat:c,prices:[p],emoji:e,note:"",sel:0});render();renderAdmin();alert("تمت الإضافة ✅");}
+async function saveToSheet(){try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:"admin_save",password:ADMIN_PASSWORD,menu:MENU.map(m=>({name:m.name,cat:m.cat,price:m.prices[0],emoji:m.emoji}))})});alert("✅ اتحفظ في الشيت، كل العملاء هيشوفوا التعديل");}catch(e){alert("حصل مشكلة، جرب تاني");}}
+render();update();processQueue();
 </script></body></html>
