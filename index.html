@@ -52,7 +52,7 @@
     .nav button {
       border: 1px solid #e0d6cc;
       background: #faf8f5;
-      color: #444;
+      color: #777;
       padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
@@ -65,7 +65,7 @@
       border-color: #5a2d16;
       font-weight: bold;
     }
-    .container { max-width: 1200px; margin: 20px auto 90px; padding: 0 14px; }
+    .container { max-width: 1200px; margin: 20px auto 110px; padding: 0 14px; }
     .category-section { margin-bottom: 28px; }
     .category-title {
       font-size: 1.3rem;
@@ -99,36 +99,33 @@
     }
     .cart-bar {
       position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 1170px;
-      margin: 0 auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
       background: #221610;
       color: #fff;
-      padding: 12px 16px;
-      border-radius: 12px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       z-index: 30;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
     }
     .cart-bar button {
       border: none;
       background: #198754;
       color: #fff;
-      padding: 9px 14px;
+      padding: 9px 18px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: bold;
+      font-size: 1rem;
     }
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.6);
       align-items: center;
       justify-content: center;
       z-index: 100;
@@ -137,24 +134,27 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 420px;
+      max-width: 450px;
       border-radius: 12px;
       padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal-box input {
+    .modal-box input, .modal-box textarea {
       width: 100%;
-      padding: 9px 10px;
+      padding: 10px;
       margin-top: 8px;
       border: 1px solid #ccc;
       border-radius: 7px;
+      font-family: inherit;
     }
-    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
-    .btn-confirm { background: #198754; color: #fff; border: none; padding: 9px 15px; border-radius: 7px; cursor: pointer; }
-    .btn-cancel { background: #e5e5e5; color: #222; border: none; padding: 9px 15px; border-radius: 7px; cursor: pointer; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+    .btn-confirm { background: #198754; color: #fff; border: none; padding: 10px 18px; border-radius: 7px; cursor: pointer; font-weight: bold; }
+    .btn-cancel { background: #e5e5e5; color: #222; border: none; padding: 10px 18px; border-radius: 7px; cursor: pointer; }
     footer {
       background: #2b1910;
       color: #fff;
-      padding: 24px 16px 90px;
+      padding: 24px 16px 110px;
       text-align: center;
       line-height: 1.9;
     }
@@ -181,11 +181,14 @@
 
   <div class="modal" id="checkoutModal">
     <div class="modal-box">
-      <h3>تأكيد الطلب</h3>
-      <div id="cartItemsList" style="margin-top:10px;font-size:0.9rem;max-height:190px;overflow:auto;"></div>
-      <input id="customerName" type="text" placeholder="الاسم" />
-      <input id="customerPhone" type="tel" placeholder="رقم الموبايل" />
-      <input id="customerAddress" type="text" placeholder="العنوان بالتفصيل" />
+      <h3>بيانات التوصيل وتأكيد الطلب</h3>
+      <div id="cartItemsList" style="margin-top:10px; font-size: 0.9rem; max-height: 150px; overflow: auto;"></div>
+      
+      <input id="customerName" type="text" placeholder="الاسم بالكامل *" />
+      <input id="customerPhone" type="tel" placeholder="رقم الموبايل *" />
+      <input id="customerAddress" type="text" placeholder="العنوان بالتفصيل *" />
+      <textarea id="customerNotes" rows="3" placeholder="ملاحظات إضافية (مثال: سبايسي، زيادة صوص...)"></textarea>
+
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeCheckout()">إغلاق</button>
         <button class="btn-confirm" onclick="submitOrder()">إرسال الطلب</button>
@@ -600,10 +603,11 @@
       const name = document.getElementById('customerName').value.trim();
       const phone = document.getElementById('customerPhone').value.trim();
       const address = document.getElementById('customerAddress').value.trim();
-      if (!name || !phone || !address) return alert('اكتب الاسم والموبايل والعنوان.');
+      const notes = document.getElementById('customerNotes').value.trim();
+      if (!name || !phone || !address) return alert('برجاء إدخال الاسم، الموبايل والعنوان.');
 
       const payload = {
-        customer: { name, phone, address },
+        customer: { name, phone, address, notes },
         items: cart,
         total: cart.reduce((s, i) => s + i.qty * i.price, 0),
         createdAt: new Date().toISOString()
@@ -621,7 +625,7 @@
           updateCartBar();
           closeCheckout();
         })
-        .catch(() => alert('تعذر الإرسال، راجع رابط Google Apps Script.'));
+        .catch(() => alert('تعذر الإرسال، تأكد من اتصال الإنترنت ورابط السكريبت.'));
     }
 
     renderNav();
