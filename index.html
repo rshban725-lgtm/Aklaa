@@ -1,4 +1,210 @@
-document.getElementById("total").textContent = total;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطعم أكلة</title>
+  <style>
+    :root {
+      --brown: #4a2511;
+      --brown-dark: #2c1408;
+      --orange: #e85d04;
+      --orange-light: #f48c06;
+      --cream: #fff8f2;
+      --text: #221610;
+    }
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body { margin: 0; background: var(--cream); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+      color: #fff; padding: 28px 18px; text-align: center;
+      border-bottom: 5px solid var(--orange);
+    }
+    header h1 { margin: 0; font-size: 26px; }
+    header p { margin: 8px 0 0; font-size: 14px; opacity: 0.9; }
+    .search-wrap { max-width: 430px; margin: 18px auto; padding: 0 16px; }
+    #search {
+      width: 100%; padding: 12px 16px; border: 2px solid #ccc;
+      border-radius: 30px; outline: none; transition: 0.3s;
+    }
+    #search:focus { border-color: var(--orange); box-shadow: 0 0 8px rgba(232, 93, 4, 0.2); }
+    .tabs {
+      display: flex; gap: 8px; justify-content: center;
+      max-width: 430px; margin: 0 auto 16px; padding: 0 16px; overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1; padding: 10px 14px; border: none; border-radius: 8px;
+      background: #ddd; color: var(--text); font-weight: bold; cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--orange); color: #fff;
+    }
+    .menu {
+      max-width: 430px; margin: 0 auto; padding: 0 16px 24px;
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    .card {
+      background: #fff; border-radius: 12px; padding: 14px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--brown-dark); }
+    .card p { margin: 0; font-size: 14px; color: #555; }
+    .card button {
+      background: var(--orange); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: bold;
+      cursor: pointer;
+    }
+    .cart-section {
+      max-width: 430px; margin: 0 auto 40px; padding: 20px 16px;
+      background: #fff; border-radius: 12px; border-top: 4px solid var(--orange);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .cart-section h2 { margin-top: 0; color: var(--brown-dark); text-align: center; }
+    .cart-list { margin: 16px 0; max-height: 250px; overflow-y: auto; }
+    .cart-row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px solid #eee; font-size: 14px;
+    }
+    .total-area {
+      font-size: 18px; font-weight: bold; color: var(--brown-dark);
+      text-align: center; margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; margin-bottom: 4px; font-size: 13px; }
+    .form-group input {
+      width: 100%; padding: 10px; border: 1px solid #ccc;
+      border-radius: 6px; outline: none;
+    }
+    .actions {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 20px;
+    }
+    .btn-order {
+      background: var(--orange); color: #fff; border: none; padding: 14px;
+      border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: #777; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>مطعم أكلة</h1>
+    <p>اطلب أكلك المفضل يوصلك سخن</p>
+  </header>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="ابحث عن وجبتك المفضلة...">
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="menu" id="menu"></div>
+
+  <div class="cart-section" id="cart-section">
+    <h2>طلباتك</h2>
+    <div class="cart-list" id="cart-list"></div>
+    <div class="total-area">الإجمالي: <span id="total">0</span> ج.م</div>
+    
+    <div class="form-group">
+      <label>اسم حضرتك</label>
+      <input type="text" id="cust-name" placeholder="محمد أحمد">
+    </div>
+    <div class="form-group">
+      <label>رقم الموبايل</label>
+      <input type="tel" id="cust-phone" placeholder="010xxxxxxxxx">
+    </div>
+    <div class="form-group">
+      <label>عنوان التوصيل</label>
+      <input type="text" id="cust-address" placeholder="اسم الشارع - العلامة المميزة">
+    </div>
+
+    <div class="actions">
+      <button class="btn-order" id="send-order">إرسال الطلب للمطعم 🚀</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    جميع الحقوق محفوظة &copy; مطعم أكلة
+  </div>
+
+  <script>
+    const menuData = [
+      { id: 1, name: "كريب كرسبي", cat: "كريب", price: 65, desc: "قطعتين دجاج كرسبي مع جبنة موتزاريللا وصوص أكلة السري" },
+      { id: 2, name: "كريب شاورما فراخ", cat: "كريب", price: 60, desc: "شاورما دجاج متبلة بخلطة المطعم مع فلفل وزيتون" },
+      { id: 3, name: "بيتزا مارجريتا", cat: "بيتزا", price: 80, desc: "عجينة إيطالية طرية مع صلصة الطماطم وجبنة الموتزاريللا" },
+      { id: 4, name: "بيتزا سوبريم", cat: "بيتزا", price: 110, desc: "ميكس لحوم مع خضار وزيتون وجبنة موزتاريللا سايحة" },
+      { id: 5, name: "برجر كلاسيك", cat: "برجر", price: 55, desc: "قطعة لحم صافي مشوية مع خس وطماطم وخيار مخلل" },
+      { id: 6, name: "بطاطس بالجبنة", cat: "إضافات", price: 30, desc: "بطاطس مقلية مقرمشة مغطاة بصوص الشيدر الساخن" }
+    ];
+
+    let cart = [];
+
+    function renderTabs() {
+      const cats = ["الكل", ...new Set(menuData.map(i => i.cat))];
+      const tabsHtml = cats.map((cat, idx) => 
+        `<button class="tab-btn ${idx === 0 ? 'active' : ''}" onclick="filterMenu('${cat}', this)">${cat}</button>`
+      ).join("");
+      document.getElementById("tabs").innerHTML = tabsHtml;
+      renderMenu();
+    }
+
+    function filterMenu(cat, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu(cat);
+    }
+
+    function renderMenu(filterCat = "الكل") {
+      const q = document.getElementById("search").value.toLowerCase();
+      const filtered = menuData.filter(item => {
+        const matchesCat = filterCat === "الكل" || item.cat === filterCat;
+        const matchesSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      const menuHtml = filtered.map(item => `
+        <div class="card">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <p><strong>${item.price} ج.م</strong></p>
+          </div>
+          <button onclick="addToCart(${item.id})">+</button>
+        </div>
+      `).join("");
+      document.getElementById("menu").innerHTML = menuHtml;
+    }
+
+    function addToCart(id) {
+      const item = menuData.find(i => i.id === id);
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty++;
+      else cart.push({ ...item, qty: 1 });
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cart-list");
+      if (cart.length === 0) {
+        list.innerHTML = "<p style='text-align: center; color: #888;'>العربة فارغة حالياً</p>";
+        document.getElementById("total").textContent = "0";
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-row">
+            <span>${item.name} × ${item.qty}</span>
+            <span>${item.price * item.qty} ج.م</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("total").textContent = total;
     }
 
     async function sendOrder() {
@@ -8,7 +214,6 @@ document.getElementById("total").textContent = total;
       const address = document.getElementById("cust-address").value.trim();
       const lines = cart.map(c => `- ${c.name} × ${c.qty} = ${c.price * c.qty} ج.م`).join("\n");
       const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-      const msg = `طلب جديد من مطعم أكلة:\n${lines}\nالإجمالي: ${total} ج.م\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${address}`;
 
       try {
         await fetch("https://script.google.com/macros/s/AKfycbxjde17vx7gEebiDyGLI5Y2owwPMa6GJCeUpNQrjR-MP8vYpivD1jLLnRWFj_b2ehsveg/exec", {
@@ -21,20 +226,13 @@ document.getElementById("total").textContent = total;
         console.error("Sheet sync failed:", err);
       }
 
-      window.open(`https://wa.me/${getSelectedWa()}?text=${encodeURIComponent(msg)}`, "_blank");
+      alert("تم إرسال الطلب بنجاح!");
     }
 
-    document.getElementById("search").addEventListener("input", renderMenu);
-    document.getElementById("clear-search").addEventListener("click", () => {
-      document.getElementById("search").value = "";
-      renderMenu();
-    });
-    document.getElementById("wa-select").addEventListener("change", syncFloatWa);
+    document.getElementById("search").addEventListener("input", () => renderMenu(document.querySelector(".tab-btn.active")?.innerText || "الكل"));
     document.getElementById("send-order").addEventListener("click", sendOrder);
 
-    syncFloatWa();
     renderTabs();
-    renderMenu();
     renderCart();
   </script>
 </body>
