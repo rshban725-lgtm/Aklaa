@@ -66,30 +66,37 @@ input,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12p
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbwLzCetQhtc5QnWmmSTT5YD4UVf7tl3YJ5RdjfbgnqZJQSTvqhmjZMwk3fDdfMCBV__Yg/exec";
 let currentAdminPass="";let failCount=0;
-const CAT_IMG={
-"برجر فراخ":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80",
-"برجر لحم":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80",
-"شاورما سوري":"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80",
-"فتات":"https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=800&q=80",
-"فطير حلو":"https://images.unsplash.com/photo-1509365465985-25d055e7036e?w=800&q=80",
-"صاروخ شرقي":"https://images.unsplash.com/photo-1509365465985-25d055e7036e?w=800&q=80",
-"وافل":"https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=800&q=80",
-"مشروبات":"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80",
-"مقبلات":"https://images.unsplash.com/photo-1541014741259-de529411b96a?w=800&q=80",
-"حواوشي":"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80",
-"ساندوتشات سوري":"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80",
-"ساندوتشات عربي":"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80",
-"مكرونات":"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80",
-"أطباق عربي":"https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=800&q=80",
-"فطير بيتزا":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
-"تورتة بيتزا":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
-"بيتزا برجر":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
-"كريب حادق":"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80",
-"كريب حلو":"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80",
-"مكسات كريب":"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80",
-"بيتزا شرقي":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
-"بيتزا إيطالي":"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80"
-};
+// كل نوع ليه صورته هو - مش صورة موحدة
+function getImg(name,cat){
+  let n=name||"";
+  if(n.includes("جمبري")) return "https://images.unsplash.com/photo-1559742811-822873691df8?w=800&q=80";
+  if(n.includes("تونة")) return "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800&q=80";
+  if(n.includes("مشروم")) return "https://images.unsplash.com/photo-1520072959219-c595dc870360?w=800&q=80";
+  if(n.includes("ميكس جبنة")||n.includes("جبنة")) return "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&q=80";
+  if(n.includes("زنجر")) return "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800&q=80";
+  if(n.includes("كرسبي")||n.includes("كرانشي")) return "https://images.unsplash.com/photo-1562967914-608f82629710?w=800&q=80";
+  if(n.includes("فتة شاورما فراخ")) return "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80";
+  if(n.includes("فتة شاورما لحمة")||n.includes("فتة")&&n.includes("لحمة")) return "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=800&q=80";
+  if(n.includes("فتة")) return "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=800&q=80";
+  if(n.includes("بيتزا فراخ")||n.includes("تشيكن")) return "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80";
+  if(n.includes("بيتزا")&&n.includes("لحمة")) return "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800&q=80";
+  if(n.includes("بيتزا")) return "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80";
+  if(n.includes("حواوشي")) return "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=800&q=80";
+  if(n.includes("شاورما لحمة")) return "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80";
+  if(n.includes("شاورما فراخ")) return "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800&q=80";
+  if(n.includes("نوتيلا")) return "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80";
+  if(n.includes("لوتس")) return "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=800&q=80";
+  if(n.includes("ألفريدو")) return "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80";
+  if(n.includes("بشاميل")) return "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80";
+  if(n.includes("مانجو")) return "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80";
+  if(n.includes("برجر فراخ")) return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80";
+  if(n.includes("برجر لحم")||n.includes("بيف برجر")) return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80";
+  if(cat==="كريب حادق"||cat==="كريب حلو"||cat==="مكسات كريب") return "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80";
+  if(cat==="فطير حلو") return "https://images.unsplash.com/photo-1509365465985-25d055e7036e?w=800&q=80";
+  if(cat==="مكرونات") return "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80";
+  if(cat==="مشروبات") return "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80";
+  return "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80";
+}
 const DEFAULT_D=[
 ["تشيكن برجر","برجر فراخ",[43],""],["تشيكن كرانشي","برجر فراخ",[48],""],["تشيكن برجر كرسبي","برجر فراخ",[53],""],["تشيكن برجر دبل","برجر فراخ",[68],""],["زنجر","برجر فراخ",[53],""],["زنجر دبل","برجر فراخ",[73],""],["زنجر كرسبي","برجر فراخ",[58],""],["زنجر كرسبي دبل","برجر فراخ",[78],""],["برجر فراخ مشوي","برجر فراخ",[53],""],["برجر فراخ مشوي دبل","برجر فراخ",[70],""],
 ["برجر لحم سادة","برجر لحم",[48],""],["برجر لحم دبل","برجر لحم",[70],""],["برجر لحم كرسبي","برجر لحم",[55],""],["برجر لحم دبل كرسبي","برجر لحم",[78],""],["برجر لحم ميكس جبنة","برجر لحم",[55],""],["برجر لحم دبل ميكس جبنة","برجر لحم",[80],""],["برجر لحم ميكس مشروم","برجر لحم",[60],""],["بيف برجر","برجر لحم",[50],""],["بيف برجر دبل","برجر لحم",[75],""],["برجر لحم مشوي","برجر لحم",[55],""],["برجر لحم مشوي دبل","برجر لحم",[80],""],["إضافة جبنة","برجر لحم",[8],""],["إضافة صوص","برجر لحم",[8],""],["إضافة بيض","برجر لحم",[10],""],
@@ -114,9 +121,9 @@ function buildCats(){let cats=["الكل",...new Set(MENU.map(m=>m.cat))];docume
 function setCat(c){active=c;render();}
 function priceOf(m){return m.prices.length===1?m.prices[0]:m.prices[m.sel];}
 function sizeLabel(m){if(m.prices.length===1)return "";return ["S","M","L"][m.sel];}
-function render(){buildCats();let q=(document.getElementById('q').value||"").trim();let byCat={};MENU.forEach(m=>{if((active==="الكل"||m.cat===active)&&m.name.includes(q)){(byCat[m.cat]=byCat[m.cat]||[]).push(m);}});let html="";for(let c in byCat){html+=`<div class="sec"><h2>${c}</h2></div><div class="grid">`+byCat[c].map(m=>{let key=m.id+"_"+sizeLabel(m);let qty=cart[key]?.qty||0;let img=CAT_IMG[m.cat]||"";let sizeBtns=m.prices.length>1?`<div class="sizes">${m.prices.map((p,i)=>p?`<button class="${m.sel===i?'on':''}" onclick="selSize(${m.id},${i})">${["S صغير","M وسط","L كبير"][i]} - ${p} ج</button>`:"").join('')}</div>`:"";
+function render(){buildCats();let q=(document.getElementById('q').value||"").trim();let byCat={};MENU.forEach(m=>{if((active==="الكل"||m.cat===active)&&m.name.includes(q)){(byCat[m.cat]=byCat[m.cat]||[]).push(m);}});let html="";for(let c in byCat){html+=`<div class="sec"><h2>${c}</h2></div><div class="grid">`+byCat[c].map(m=>{let key=m.id+"_"+sizeLabel(m);let qty=cart[key]?.qty||0;let img=getImg(m.name,m.cat);let sizeBtns=m.prices.length>1?`<div class="sizes">${m.prices.map((p,i)=>p?`<button class="${m.sel===i?'on':''}" onclick="selSize(${m.id},${i})">${["S صغير","M وسط","L كبير"][i]} - ${p} ج</button>`:"").join('')}</div>`:"";
 let btn = qty===0 ? `<button class="addBtn" onclick="chg('${key}',1)">طلب +</button>` : `<div class="qtybox"><button class="minus" onclick="chg('${key}',-1)">-</button><b>${qty}</b><button onclick="chg('${key}',1)">+</button></div>`;
-return `<div class="card">${img?`<img class="cardImg" src="${img}" loading="lazy" onerror="this.style.display='none'">`:''}<div class="body"><h3>${m.name} ${m.emoji&&m.emoji.includes('NEW')?'<span class="new">NEW</span>':''}</h3><small>${m.emoji||''}</small>${sizeBtns}<div class="price">${priceOf(m)} ج</div>${btn}</div></div>`;}).join('')+`</div>`;}document.getElementById('list').innerHTML=html||"<p style='text-align:center;padding:30px'>مفيش نتيجة</p>";}
+return `<div class="card"><img class="cardImg" src="${img}" loading="lazy" onerror="this.style.display='none'"><div class="body"><h3>${m.name} ${m.emoji&&m.emoji.includes('NEW')?'<span class="new">NEW</span>':''}</h3><small>${m.emoji||''}</small>${sizeBtns}<div class="price">${priceOf(m)} ج</div>${btn}</div></div>`;}).join('')+`</div>`;}document.getElementById('list').innerHTML=html||"<p style='text-align:center;padding:30px'>مفيش نتيجة</p>";}
 function selSize(id,i){let m=MENU.find(x=>x.id===id);m.sel=i;render();}
 function chg(key,d){let id=key.split('_')[0];let m=MENU.find(x=>x.id==id);let p=priceOf(m);if(!cart[key])cart[key]={name:m.name,size:sizeLabel(m),price:p,qty:0};cart[key].qty+=d;if(cart[key].qty<=0)delete cart[key];update();render();}
 function update(){let n=Object.values(cart).reduce((a,b)=>a+b.qty,0);document.getElementById('cnt').textContent=n;document.getElementById('cnt2').textContent=n;let t=Object.values(cart).reduce((a,b)=>a+b.price*b.qty,0);document.getElementById('tot').textContent=t+" ج";let h="";for(let k in cart){let it=cart[k];h+=`<div class="line"><div><b>${it.name}</b> <small>${it.size||''}</small><br><small>${it.price} ج × ${it.qty}</small></div><div><b>${it.price*it.qty} ج</b></div></div>`}document.getElementById('items').innerHTML=h||"السلة فاضية";}
